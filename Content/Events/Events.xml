@@ -57,7 +57,9 @@
     
     <!-- spawn the hazmat suit inside reactor operator NPCs if they don't already have one -->
     <ScriptedEvent identifier="giveNPChazmatsuit">
-      <TagAction criteria="humanprefabidentifier:reactoroperator" tag="NPCreactoroperator" SubmarineType="Outpost" chooserandom="true"/>
+      <TagAction criteria="humanprefabidentifier:reactoroperator" tag="NPCreactoroperator" SubmarineType="Outpost" chooserandom="true" ContinueIfNoTargetsFound="true"/>
+      <TagAction criteria="humanprefabidentifier:reactoroperatorcoalition" tag="NPCreactoroperator" SubmarineType="Outpost" chooserandom="true" ContinueIfNoTargetsFound="true"/>
+      <TagAction criteria="humanprefabidentifier:reactoroperatorseparatists" tag="NPCreactoroperator" SubmarineType="Outpost" chooserandom="true" ContinueIfNoTargetsFound="true"/>
       <WaitAction time="1" />
       <CheckItemAction targettag="NPCreactoroperator" itemidentifiers="hazmatsuit1">
         <Failure>
