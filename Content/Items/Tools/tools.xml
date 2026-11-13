@@ -424,7 +424,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -433,7 +433,7 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -476,7 +476,7 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="OnActive" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -532,7 +532,7 @@
         <Containable identifier="effect_active_fuelrod_er">
           <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
           <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
+        <!-- <Hook name="EnhancedReactors.Disable" /> -->
             <Conditional HasTag="eq activefuelrod" />
             <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
             <Conditional HasTag="neq containradiation" targetcontainer="true" />
@@ -588,7 +588,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -597,7 +597,7 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -639,7 +639,7 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="OnActive" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -694,7 +694,7 @@
         <Containable identifier="effect_active_fuelrod_er">
           <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
           <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
+        <!-- <Hook name="EnhancedReactors.Disable" /> -->
             <Conditional HasTag="eq activefuelrod" />
             <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
             <Conditional HasTag="neq containradiation" targetcontainer="true" />
@@ -749,7 +749,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -758,7 +758,7 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -801,7 +801,7 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="Always" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -856,7 +856,7 @@
         <Containable identifier="effect_active_fuelrod_er">
           <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
           <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
+        <!-- <Hook name="EnhancedReactors.Disable" /> -->
             <Conditional HasTag="eq activefuelrod" />
             <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
             <Conditional HasTag="neq containradiation" targetcontainer="true" />
@@ -895,7 +895,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -904,7 +904,7 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -947,7 +947,7 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="OnActive" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -1002,7 +1002,7 @@
         <Containable identifier="effect_active_fuelrod_er">
           <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
           <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
+        <!-- <Hook name="EnhancedReactors.Disable" /> -->
             <Conditional HasTag="eq activefuelrod" />
             <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
             <Conditional HasTag="neq containradiation" targetcontainer="true" />
@@ -1054,7 +1054,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -1063,7 +1063,7 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -1077,7 +1077,7 @@
         </StatusEffect>
         <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -1092,7 +1092,7 @@
         </StatusEffect>
         <!-- create an invisible explosion to apply variable amount of afflictions to nearby characters depending on the condition of the reactor -->
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1106,7 +1106,7 @@
           </Explosion>
         </StatusEffect>
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1120,7 +1120,7 @@
           </Explosion>
         </StatusEffect>
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1148,7 +1148,7 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="Always" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional IsPlayer="eq true" />
@@ -1275,7 +1275,7 @@
         </StatusEffect>
         <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -1290,7 +1290,7 @@
         </StatusEffect>
         <!-- create an invisible explosion to apply variable amount of afflictions to nearby characters depending on the condition of the reactor -->
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1305,7 +1305,7 @@
           </Explosion>
         </StatusEffect>
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1320,7 +1320,7 @@
           </Explosion>
         </StatusEffect>
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1384,7 +1384,7 @@
         </StatusEffect>
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="OnActive" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional IsPlayer="eq true" />
