@@ -272,9 +272,11 @@
           <Remove />
           <SpawnItem identifier="uraniumfuelrod_er" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
+        <!-- TODO: BUG the game spawns a regular ass fuel rod if it detects a NPC sub has "no fuel", so currently it keeps spawning this rod which spawns more rods.
+        I "fixed" it by making the rod invisible instead -->
         <!-- remove the fuelrod and spawn a uraniumfuelrod in its place if it's not contained -->
-        <StatusEffect type="OnNotContained" target="This" delay="0.1" disabledeltatime="true" stackable="false" oneshot="true">
-          <Remove />
+        <StatusEffect type="OnNotContained" target="This" delay="0.1" disabledeltatime="true" stackable="false" oneshot="true" noninteractable="true" HiddenInGame="true" dontcleanup="true" spritecolor="0,0,0,0">
+          <!-- <Remove /> -->
           <SpawnItem identifier="uraniumfuelrod_er" spawnposition="This" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
       </ItemComponent>
