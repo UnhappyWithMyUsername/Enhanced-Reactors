@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Items>
   <Override>
-    <Item name="Nuclear Reactor (Mini)" identifier="ekdockyard_reactor_mini" tags="reactor,containradiation" type="Reactor" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2" description="Usable device for generating electrical power. A successfull miniaturization of small-modular-reactor architecture, compact enough to see use on some shuttle craft for extended range.">
+    <Item name="Nuclear Reactor (Mini)" identifier="ekdockyard_reactor_mini" tags="reactor,donttakeitems,containradiation" type="Reactor" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2" description="Usable device for generating electrical power. A successfull miniaturization of small-modular-reactor architecture, compact enough to see use on some shuttle craft for extended range.">
       <trigger />
       <Sprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_mini.png" sourcerect="16,0,224,256" origin="0.5,0.5" depth="0.8" />
       <UpgradePreviewSprite scale="3.0" texture="Content/UI/WeaponUI.png" sourcerect="0,960,64,64" origin="0.5,0.45" />
@@ -262,7 +262,7 @@
     </Item>
   </Override>
   <Override>
-    <Item name="Nuclear Reactor (Small)" identifier="ekdockyard_reactor_small" tags="reactor,containradiation" type="Reactor" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2" description="Usable device for generating electrical power. An undersized reactor unit for vessels with lower power requirements.">
+    <Item name="Nuclear Reactor (Small)" identifier="ekdockyard_reactor_small" tags="reactor,donttakeitems,containradiation" type="Reactor" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2" description="Usable device for generating electrical power. An undersized reactor unit for vessels with lower power requirements.">
       <trigger />
       <Sprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_small.png" sourcerect="0,0,384,344" origin="0.5,0.45" depth="0.8" />
       <UpgradePreviewSprite scale="3.0" texture="Content/UI/WeaponUI.png" sourcerect="0,960,64,64" origin="0.5,0.45" />
@@ -523,7 +523,7 @@
     </Item>
   </Override>
   <Override>
-    <Item name="Slow Nuclear Reactor (Small)" identifier="ekdockyard_reactorslow_small" tags="reactor,containradiation" type="Reactor" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2" description="Nuclear power generation design which is designed for high-mass reaction and efficient usage of fuel at sub-critical levels.">
+    <Item name="Slow Nuclear Reactor (Small)" identifier="ekdockyard_reactorslow_small" tags="reactor,donttakeitems,containradiation" type="Reactor" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2" description="Nuclear power generation design which is designed for high-mass reaction and efficient usage of fuel at sub-critical levels.">
       <trigger />
       <Sprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactorslow_small.png" sourcerect="0,0,384,344" origin="0.5,0.45" depth="0.8" />
       <UpgradePreviewSprite scale="3.0" texture="Content/UI/WeaponUI.png" sourcerect="0,960,64,64" origin="0.5,0.45" />
