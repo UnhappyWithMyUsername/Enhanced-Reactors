@@ -82,7 +82,7 @@
           <Conditional condition="gt 10" />
           <Conditional temperature="gt 1" />
         </StatusEffect>
-        <StatusEffect type="Always" target="This" tags="wreckreactor" setvalue="true" duration="0.2" interval="0.1" AllowWhenBroken="true">
+        <StatusEffect type="Always" target="This" StatusEffectTags="wreckreactor" setvalue="true" duration="0.2" interval="0.1" AllowWhenBroken="true">
           <Conditional condition="eq 0" />
         </StatusEffect>
         <!-- produce heat around reactor in a 7.5m radius if the temperature is high -->
@@ -379,7 +379,7 @@
           <Conditional condition="gt 10" />
           <Conditional temperature="gt 1" />
         </StatusEffect>
-        <StatusEffect type="Always" target="This" tags="wreckreactor" setvalue="true" duration="0.2" interval="0.1" AllowWhenBroken="true">
+        <StatusEffect type="Always" target="This" StatusEffectTags="wreckreactor" setvalue="true" duration="0.2" interval="0.1" AllowWhenBroken="true">
           <Conditional condition="eq 0" />
         </StatusEffect>
         <!-- produce heat around reactor in a 7.5m radius if the temperature is high -->
