@@ -504,6 +504,12 @@
           <Conditional fissionrate="gt 1.0" targetcontainer="True" />
           <SpawnItem identifier="effect_active_fuelrod_er" spawnposition="ThisInventory" spawnifinventoryfull="false" />
         </StatusEffect>
+        <!-- activate the LightComponent to trigger the OnActive StatusEffects and visualize that the fission process has started when the fuel rod was used inside an active singularity reactor -->
+        <StatusEffect type="OnContained" target="This" IsOn="True" settags="activefuelrod,provocative" setvalue="True" comparison="And" interval="1.1" oneshot="true">
+          <Conditional HasTag="eq reactor" targetcontainer="True" />
+          <Conditional feedingrate="gt 1.0" targetcontainer="True" />
+          <SpawnItem identifier="effect_active_fuelrod_er" spawnposition="ThisInventory" spawnifinventoryfull="false" />
+        </StatusEffect>
         <!-- activate the LightComponent to trigger the OnActive StatusEffects and visualize that the fission process has started when the fuel rod was spawned inside a wreck reactor -->
         <StatusEffect type="OnContained" target="This" IsOn="True" settags="activefuelrod,provocative" setvalue="True" comparison="Or" oneshot="true">
           <Conditional HasTag="eq wreckreactor" targetcontainer="True" />
@@ -1280,18 +1286,12 @@
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
       </ItemComponent>
-      <LightComponent range="50.0" lightcolor="200,225,255,20" flicker="0.2" flickerspeed="0.1" castshadows="false" alphablend="false" allowingameediting="false" powerconsumption="0" AllowWhenBroken="true">
-        <IsActive HasTag="activefuelrod" />
-        <!-- check if near a character and tag the item to allow the StatusEffects to trigger | Prevents performance impact when far away from the item -->
-        <StatusEffect type="Always" target="This,NearbyCharacters" range="10000" tags="nearcharacter" interval="1" duration="1.1" comparison="And" AllowWhenBroken="true">
-          <!-- <Hook name="EnhancedReactors.Disable" /> -->
-          <Conditional isPlayer="true" />
-        </StatusEffect>
+      <LightComponent ison="true" range="50.0" lightcolor="200,225,255,20" flicker="0.2" flickerspeed="0.1" castshadows="false" alphablend="false" allowingameediting="false" powerconsumption="0" AllowWhenBroken="true">
+        <IsActive HasTag="neq disabled" />
         <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
-        <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
+        <StatusEffect type="OnActive" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
           <Hook name="EnhancedReactors.Disable" />
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
           <Conditional HasTag="neq containradiation" targetcontainer="true" />
           <Conditional HasStatusTag="neq containradiation" targetcontainer="true" />
@@ -1303,10 +1303,9 @@
           </Explosion>
         </StatusEffect>
         <!-- create an invisible explosion to apply variable amount of afflictions to nearby characters depending on the condition of the reactor -->
-        <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
+        <StatusEffect type="OnActive" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
           <Hook name="EnhancedReactors.Disable" />
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
           <Conditional conditionpercentage="lt 75" targetcontainer="true" />
           <Conditional conditionpercentage="gte 50" targetcontainer="true" />
@@ -1317,10 +1316,9 @@
             <Affliction identifier="overheating" strength="0.02" />
           </Explosion>
         </StatusEffect>
-        <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
+        <StatusEffect type="OnActive" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
           <Hook name="EnhancedReactors.Disable" />
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
           <Conditional conditionpercentage="lt 50" targetcontainer="true" />
           <Conditional conditionpercentage="gte 25" targetcontainer="true" />
@@ -1331,10 +1329,9 @@
             <Affliction identifier="overheating" strength="0.4" />
           </Explosion>
         </StatusEffect>
-        <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
+        <StatusEffect type="OnActive" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
           <Hook name="EnhancedReactors.Disable" />
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
           <Conditional conditionpercentage="lt 25" targetcontainer="true" />
           <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
@@ -1348,7 +1345,6 @@
         <StatusEffect type="OnNotContained" target="This" interval="0.2" comparison="And" AllowWhenBroken="true">
           <Conditional InWater="false" />
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Explosion range="100" itemdamage="0.15" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false" />
           <ParticleEmitter particle="smoke" particlespersecond="50" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
         </StatusEffect>
@@ -1356,7 +1352,6 @@
         <StatusEffect type="OnNotContained" target="This" interval="0.2" comparison="And" AllowWhenBroken="true">
           <Conditional InWater="true" />
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Explosion range="100" itemdamage="0.15" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false" />
           <ParticleEmitter particle="damagebubbles" particlespersecond="50" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
         </StatusEffect>
@@ -1370,7 +1365,7 @@
         <StatusEffect type="Always" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
           <Hook name="EnhancedReactors.Disable" />
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
+          <Conditional HasTag="neq disabled" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
           <Conditional HasTag="neq containradiation" targetcontainer="true" />
