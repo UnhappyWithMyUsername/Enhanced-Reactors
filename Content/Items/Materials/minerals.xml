@@ -97,7 +97,7 @@
       </LevelResource>
       <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgUsePlasmaCutter" handle1="0,0" pickingtime="5.0" attachable="true" reattachable="false" />
     </Item>
-    <Item name="" identifier="thorium" category="Material" maxstacksize="32" maxstacksizecharacterinventory="8" Tags="smallitem,radioactivematerial" canbepicked="true" cargocontaineridentifier="radioactivematcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Item name="" identifier="thorium" category="Material" maxstacksize="32" maxstacksizecharacterinventory="8" Tags="smallitem,orematerial,radioactivematerial" canbepicked="true" cargocontaineridentifier="radioactivematcrate" scale="0.5" impactsoundtag="impact_metal_light">
       <PreferredContainer primary="radioactivematstorage" secondary="radioactiveorestorage" />
       <PreferredContainer secondary="mineralcab,storagecab" />
       <PreferredContainer secondary="wreckstoragecab,abandonedstoragecab" minamount="1" maxamount="2" spawnprobability="0.02" />
@@ -179,7 +179,7 @@
       </LevelResource>
       <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgUsePlasmaCutter" handle1="0,0" pickingtime="5.0" attachable="true" reattachable="false" />
     </Item>
-    <Item name="" identifier="uranium" category="Material" maxstacksize="32" maxstacksizecharacterinventory="8" Tags="smallitem,radioactivematerial" canbepicked="true" description="" cargocontaineridentifier="radioactivematcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Item name="" identifier="uranium" category="Material" maxstacksize="32" maxstacksizecharacterinventory="8" Tags="smallitem,advmunition_core,scrapcannonammo,orematerial,radioactivematerial" canbepicked="true" description="" cargocontaineridentifier="radioactivematcrate" scale="0.5" impactsoundtag="impact_metal_light">
       <PreferredContainer primary="radioactivematstorage" secondary="radioactiveorestorage" />
       <PreferredContainer secondary="mineralcab,storagecab" />
       <PreferredContainer secondary="wreckstoragecab,abandonedstoragecab" minamount="1" maxamount="2" spawnprobability="0.05" />
@@ -210,6 +210,24 @@
           </Explosion>-->
         </StatusEffect>
       </Holdable>
+      <!-- for scrap cannon -->
+      <Projectile characterusable="false" hitscan="true" hitscancount="16" removeonhit="true" spread="25">
+        <ParticleEmitter particle="tracerfirearm" particleamount="1" velocitymin="0" velocitymax="0" colormultiplier="255,255,115,100" scalemultiplier="1,0.5" />
+        <Attack structuredamage="1" targetforce="4" itemdamage="1" severlimbsprobability="0.15" penetration="0.2">
+          <Affliction identifier="lacerations" strength="8" />
+          <Affliction identifier="bleeding" strength="6" />
+          <Affliction identifier="stun" strength="0.3" />
+          <Affliction identifier="radiationsickness" strength="5" />
+        </Attack>
+        <StatusEffect type="OnImpact" target="UseTarget">
+          <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" />
+        </StatusEffect>
+        <StatusEffect type="OnImpact" target="UseTarget">
+          <Conditional entitytype="eq Structure" />
+          <Conditional hastag="eq door" />
+          <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+        </StatusEffect>
+      </Projectile>
     </Item>
 
     <!-- Fulgurium -->
