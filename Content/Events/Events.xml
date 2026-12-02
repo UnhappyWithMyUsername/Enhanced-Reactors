@@ -31,8 +31,8 @@
     <ScriptedEvent identifier="fillenemyreactors">
       <TagAction criteria="player" tag="player" />
       <TagAction criteria="itemidentifier:dockinghatch" tag="dockinghatch" SubmarineType="Player" />
-      <TagAction criteria="itemtag:reactor" tag="targetreactor" SubmarineType="Enemy" ContinueIfNoTargetsFound="true" />
-      <TagAction criteria="itemtag:reactorfuel" tag="targetreactorfuel" submarinetype="Enemy" ContinueIfNoTargetsFound="true" />
+      <TagAction criteria="itemtag:reactor" tag="targetreactor" SubmarineType="EnemySubmarine" ContinueIfNoTargetsFound="true" />
+      <TagAction criteria="itemtag:reactorfuel" tag="targetreactorfuel" SubmarineType="EnemySubmarine" ContinueIfNoTargetsFound="true" />
       <TriggerAction target1tag="player" target2tag="dockinghatch" radius="100000" disableincombat="false" disableiftargetincapacitated="false" waitforinteraction="false" allowmultipletargets="true" />
       <!-- Remove fuel rods from reactor's inventory -->
       <StatusEffectAction targettag="targetreactorfuel">
