@@ -14,7 +14,11 @@
 
 - TODO: Fixed being unable to craft quality volatile fulgurium fuel rods  
 
-- Fixed deconstructors and fabricators not properly blocking radiation when actively crafting/deconstructing
-- Hazmat suits now have an extra inventory slot for tongs
-- Made geiger counter sounds not get muffled to allow hearing it easier when wreck diving
-- Optimized non-active fuel rods. Hoarding lots of fuel rods should no longer cause performance issues
+- Added basic compatibility for the Home & Harbor DLC (Make sure to place Fuel Rod Crates in Fuel Rod Crate Shelves next to your outpost reactor!)
+-- Singularity Reactor is still WIP and doesn't feature any radiation leaking on damage yet.
+- Fixed hidden effect items lingering in a deconstructor after deconstructing an irradiated corpse
+- Fixed enemy submarine power issues
+- Made uranium compatible with the scrap cannon
+- Reverted fuel rod identifiers back to vanilla for item quality support and better DLC compatibility (Your current fuel rods will convert automatically), however pre-placed fuel rods will now drop out of incompatible containers such as Exosuits or RFA instead of getting converted to the appropriate fuel (Just use the rod to craft the fuel manually instead)
+
+- By hUbert2: Optimized the XML significantly (Lua code is now disabled as the XML performs better now)
