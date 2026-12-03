@@ -183,7 +183,7 @@
         </input>
       </ConnectionPanel>
       <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hudpos="0.5,0.15" slotsperrow="1" uilabel="FuelRods">
-        <Containable items="reactoritem" />
+        <Containable items="reactoritem,reactorfuel" />
         <Containable items="fuelrod_outpost">
           <StatusEffect type="OnContaining" target="This" AvailableFuel="100.0" disabledeltatime="true" />
         </Containable>
@@ -444,7 +444,7 @@
         </input>
       </ConnectionPanel>
       <ItemContainer capacity="2" maxstacksize="1" canbeselected="true" hudpos="0.5,0.15" slotsperrow="1" uilabel="FuelRods">
-        <Containable items="reactoritem" />
+        <Containable items="reactoritem,reactorfuel" />
         <Containable items="fuelrod_outpost">
           <StatusEffect type="OnContaining" target="This" AvailableFuel="100.0" disabledeltatime="true" />
         </Containable>
@@ -705,7 +705,7 @@
         </input>
       </ConnectionPanel>
       <ItemContainer capacity="2" maxstacksize="1" canbeselected="true" hudpos="0.5,0.15" slotsperrow="1" uilabel="FuelRods">
-        <Containable items="reactoritem" />
+        <Containable items="reactoritem,reactorfuel" />
         <Containable items="fuelrod_outpost">
           <StatusEffect type="OnContaining" target="This" AvailableFuel="100.0" disabledeltatime="true" />
         </Containable>
