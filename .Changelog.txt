@@ -15,9 +15,10 @@
 - TODO: Fixed being unable to craft quality volatile fulgurium fuel rods  
 
 - Added basic compatibility for the Home & Harbor DLC (Make sure to place Fuel Rod Crates in Fuel Rod Crate Shelves next to your outpost reactor!)
--- Singularity Reactor is still WIP and doesn't feature any radiation leaking on damage yet.
+-- Singularity Reactor is still WIP and doesn't feature any radiation leaking on damage yet
 - Fixed hidden effect items lingering in a deconstructor after deconstructing an irradiated corpse
 - Fixed enemy submarine power issues
+- Fixed fuel rods not passively losing condition in wreck reactors
 - Made uranium compatible with the scrap cannon
 - Reverted fuel rod identifiers back to vanilla for item quality support and better DLC compatibility (Your current fuel rods will convert automatically), however pre-placed fuel rods will now drop out of incompatible containers such as Exosuits or RFA instead of getting converted to the appropriate fuel (Just use the rod to craft the fuel manually instead)
 
