@@ -8,6 +8,10 @@
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_mini.png" sourcerect="272,0,224,256" depth="0.8" origin="0.5,0.5" maxcondition="80" fadein="true" />
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_mini.png" sourcerect="16,256,224,256" depth="0.8" origin="0.5,0.5" maxcondition="0" />
       <aitarget sightrange="500" soundrange="2500" />
+      <SwappableItem price="25000" origin="264,353" swapidentifier="swapreactor">
+        <!--<ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />-->
+        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266" />
+      </SwappableItem>
       <Reactor canbeselected="true" firedelay="15" meltdowndelay="30" maxpoweroutput="2500" fuelconsumptionrate="0.05" vulnerabletoemp="false" msg="ItemMsgInteractSelect">
         <StatusEffect type="InWater" target="This" condition="-1.0" comparison="And">
           <Conditional condition="gt 10" />
@@ -18,11 +22,40 @@
         </StatusEffect>
         <!-- produce heat around reactor in a 7.5m radius if the temperature is high -->
         <StatusEffect type="OnActive" target="This" interval="0.9" comparison="And">
-      <!-- <Hook name="EnhancedReactors.Disable" /> -->
+          <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional temperature="gt 40" />
           <Explosion range="750" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false" playtinnitus="false">
             <Affliction identifier="overheating" strength="0.7" />
           </Explosion>
+        </StatusEffect>
+        <!-- a 2/20 chance to cause a reactor malfunction if the reactor is active and its condition is below 65 when it's not flooded -->
+        <StatusEffect type="OnActive" target="This" interval="14.9" SpawnItemRandomly="True" comparison="And">
+          <Conditional InWater="false" />
+          <Conditional temperature="gt 1" />
+          <Conditional condition="lte 65" />
+          <!-- 18/20 chance to do nothing -->
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <!-- 1/20 chance to cause reduce the turbine output and disable automatic control -->
+          <SpawnItem identifier="effect_reactormalfunction1" spawnposition="ThisInventory" />
+          <!-- 1/20 chance to cause a temperature increase with blocked manual control -->
+          <SpawnItem identifier="effect_reactormalfunction2" spawnposition="ThisInventory" />
         </StatusEffect>
         <GuiFrame relativesize="0.5,0.45" minsize="700,350" maxsize="2688,1166" anchor="Center" relativeoffset="0.1,0" style="ItemUI" />
         <GraphLine texture="Content/Items/Reactor/graphLine.png">
@@ -205,12 +238,135 @@
         <Containable items="huskfigurine">
           <StatusEffect type="OnContaining" target="This" AvailableFuel="0" disabledeltatime="true" />
         </Containable>
+        <!-- Reactor leaking radiation when damaged, based on availablefuel -->
+        <!-- 11 small fuel, small damage -->
+        <Containable items="fuelroditem">
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 10" />
+            <Conditional AvailableFuel="lt 200" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 75" />
+            <Conditional conditionpercentage="gte 50" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.3" />
+              <Affliction identifier="contaminated" strength="0.3" />
+              <Affliction identifier="radiationsounds" strength="2" />
+              <Affliction identifier="overheating" strength="0.12" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 12 small fuel, medium damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 10" />
+            <Conditional AvailableFuel="lt 200" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 50" />
+            <Conditional conditionpercentage="gte 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.6" />
+              <Affliction identifier="contaminated" strength="0.6" />
+              <Affliction identifier="radiationsounds" strength="4" />
+              <Affliction identifier="overheating" strength="0.24" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 13 small fuel, big damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 10" />
+            <Conditional AvailableFuel="lt 200" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.9" />
+              <Affliction identifier="contaminated" strength="0.9" />
+              <Affliction identifier="radiationsounds" strength="6" />
+              <Affliction identifier="overheating" strength="0.36" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 21 medium fuel, small damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 200" />
+            <Conditional AvailableFuel="lt 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 75" />
+            <Conditional conditionpercentage="gte 50" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.450" />
+              <Affliction identifier="contaminated" strength="0.450" />
+              <Affliction identifier="radiationsounds" strength="4" />
+              <Affliction identifier="overheating" strength="0.3" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 22 medium fuel, medium damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 200" />
+            <Conditional AvailableFuel="lt 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 50" />
+            <Conditional conditionpercentage="gte 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.9" />
+              <Affliction identifier="contaminated" strength="0.9" />
+              <Affliction identifier="radiationsounds" strength="6" />
+              <Affliction identifier="overheating" strength="0.6" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 23 medium fuel, big damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 200" />
+            <Conditional AvailableFuel="lt 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.1350" />
+              <Affliction identifier="contaminated" strength="0.1350" />
+              <Affliction identifier="radiationsounds" strength="8" />
+              <Affliction identifier="overheating" strength="0.9" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 31 big fuel, small damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 75" />
+            <Conditional conditionpercentage="gte 50" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="1.2" />
+              <Affliction identifier="contaminated" strength="1.2" />
+              <Affliction identifier="radiationsounds" strength="8" />
+              <Affliction identifier="overheating" strength="0.48" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 32 big fuel, medium damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 50" />
+            <Conditional conditionpercentage="gte 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="2.4" />
+              <Affliction identifier="contaminated" strength="2.4" />
+              <Affliction identifier="radiationsounds" strength="16" />
+              <Affliction identifier="overheating" strength="0.96" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 33 big fuel, big damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="3.6" />
+              <Affliction identifier="contaminated" strength="3.6" />
+              <Affliction identifier="radiationsounds" strength="24" />
+              <Affliction identifier="overheating" strength="1.44" />
+            </Explosion>
+          </StatusEffect>
+        </Containable>
       </ItemContainer>
       <!-- invisible inventory slot for the critical state effect item -->
       <ItemContainer capacity="1" maxstacksize="1" canbeselected="false">
         <Containable identifier="effect_reactorcritical" />
         <SubContainer capacity="1" maxstacksize="1">
-          <Containable identifier="effect_reactortempincrease" />
+          <Containable identifier="reactoreffect" />
         </SubContainer>
       </ItemContainer>
       <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.125" mindeteriorationdelay="120" maxdeteriorationdelay="720" MinDeteriorationCondition="10" minsabotagecondition="10" RepairThreshold="75" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairScrewdriver" hudpriority="10">
@@ -260,8 +416,6 @@
         </StatusEffect>-->
       </Repairable>
     </Item>
-  </Override>
-  <Override>
     <Item name="Nuclear Reactor (Small)" identifier="ekdockyard_reactor_small" tags="reactor,donttakeitems,containradiation" type="Reactor" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2" description="Usable device for generating electrical power. An undersized reactor unit for vessels with lower power requirements.">
       <trigger />
       <Sprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_small.png" sourcerect="0,0,384,344" origin="0.5,0.45" depth="0.8" />
@@ -269,6 +423,10 @@
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_small.png" sourcerect="384,0,384,344" depth="0.8" origin="0.5,0.45" maxcondition="80" fadein="true" />
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_small.png" sourcerect="0,352,384,344" depth="0.8" origin="0.5,0.45" maxcondition="0" />
       <aitarget sightrange="500" soundrange="2500" />
+      <SwappableItem price="40000" origin="264,353" swapidentifier="swapreactor">
+        <!--<ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />-->
+        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266" />
+      </SwappableItem>
       <Reactor canbeselected="true" firedelay="17.5" meltdowndelay="60" maxpoweroutput="5000" fuelconsumptionrate="0.1" vulnerabletoemp="false" msg="ItemMsgInteractSelect">
         <StatusEffect type="InWater" target="This" condition="-0.5" comparison="And">
           <Conditional condition="gt 10" />
@@ -279,11 +437,40 @@
         </StatusEffect>
         <!-- produce heat around reactor in a 7.5m radius if the temperature is high -->
         <StatusEffect type="OnActive" target="This" interval="0.9" comparison="And">
-      <!-- <Hook name="EnhancedReactors.Disable" /> -->
+          <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional temperature="gt 40" />
           <Explosion range="750" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false" playtinnitus="false">
             <Affliction identifier="overheating" strength="0.7" />
           </Explosion>
+        </StatusEffect>
+        <!-- a 2/20 chance to cause a reactor malfunction if the reactor is active and its condition is below 65 when it's not flooded -->
+        <StatusEffect type="OnActive" target="This" interval="14.9" SpawnItemRandomly="True" comparison="And">
+          <Conditional InWater="false" />
+          <Conditional temperature="gt 1" />
+          <Conditional condition="lte 65" />
+          <!-- 18/20 chance to do nothing -->
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <!-- 1/20 chance to cause reduce the turbine output and disable automatic control -->
+          <SpawnItem identifier="effect_reactormalfunction1" spawnposition="ThisInventory" />
+          <!-- 1/20 chance to cause a temperature increase with blocked manual control -->
+          <SpawnItem identifier="effect_reactormalfunction2" spawnposition="ThisInventory" />
         </StatusEffect>
         <GuiFrame relativesize="0.5,0.45" minsize="700,350" maxsize="2688,1166" anchor="Center" relativeoffset="0.1,0" style="ItemUI" />
         <GraphLine texture="Content/Items/Reactor/graphLine.png">
@@ -466,12 +653,135 @@
         <Containable items="huskfigurine">
           <StatusEffect type="OnContaining" target="This" AvailableFuel="0" disabledeltatime="true" />
         </Containable>
+        <!-- Reactor leaking radiation when damaged, based on availablefuel -->
+        <!-- 11 small fuel, small damage -->
+        <Containable items="fuelroditem">
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 10" />
+            <Conditional AvailableFuel="lt 200" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 75" />
+            <Conditional conditionpercentage="gte 50" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.3" />
+              <Affliction identifier="contaminated" strength="0.3" />
+              <Affliction identifier="radiationsounds" strength="2" />
+              <Affliction identifier="overheating" strength="0.12" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 12 small fuel, medium damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 10" />
+            <Conditional AvailableFuel="lt 200" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 50" />
+            <Conditional conditionpercentage="gte 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.6" />
+              <Affliction identifier="contaminated" strength="0.6" />
+              <Affliction identifier="radiationsounds" strength="4" />
+              <Affliction identifier="overheating" strength="0.24" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 13 small fuel, big damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 10" />
+            <Conditional AvailableFuel="lt 200" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.9" />
+              <Affliction identifier="contaminated" strength="0.9" />
+              <Affliction identifier="radiationsounds" strength="6" />
+              <Affliction identifier="overheating" strength="0.36" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 21 medium fuel, small damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 200" />
+            <Conditional AvailableFuel="lt 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 75" />
+            <Conditional conditionpercentage="gte 50" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.450" />
+              <Affliction identifier="contaminated" strength="0.450" />
+              <Affliction identifier="radiationsounds" strength="4" />
+              <Affliction identifier="overheating" strength="0.3" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 22 medium fuel, medium damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 200" />
+            <Conditional AvailableFuel="lt 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 50" />
+            <Conditional conditionpercentage="gte 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.9" />
+              <Affliction identifier="contaminated" strength="0.9" />
+              <Affliction identifier="radiationsounds" strength="6" />
+              <Affliction identifier="overheating" strength="0.6" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 23 medium fuel, big damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 200" />
+            <Conditional AvailableFuel="lt 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.1350" />
+              <Affliction identifier="contaminated" strength="0.1350" />
+              <Affliction identifier="radiationsounds" strength="8" />
+              <Affliction identifier="overheating" strength="0.9" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 31 big fuel, small damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 75" />
+            <Conditional conditionpercentage="gte 50" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="1.2" />
+              <Affliction identifier="contaminated" strength="1.2" />
+              <Affliction identifier="radiationsounds" strength="8" />
+              <Affliction identifier="overheating" strength="0.48" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 32 big fuel, medium damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 50" />
+            <Conditional conditionpercentage="gte 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="2.4" />
+              <Affliction identifier="contaminated" strength="2.4" />
+              <Affliction identifier="radiationsounds" strength="16" />
+              <Affliction identifier="overheating" strength="0.96" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 33 big fuel, big damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="3.6" />
+              <Affliction identifier="contaminated" strength="3.6" />
+              <Affliction identifier="radiationsounds" strength="24" />
+              <Affliction identifier="overheating" strength="1.44" />
+            </Explosion>
+          </StatusEffect>
+        </Containable>
       </ItemContainer>
       <!-- invisible inventory slot for the critical state effect item -->
       <ItemContainer capacity="1" maxstacksize="1" canbeselected="false">
         <Containable identifier="effect_reactorcritical" />
         <SubContainer capacity="1" maxstacksize="1">
-          <Containable identifier="effect_reactortempincrease" />
+          <Containable identifier="reactoreffect" />
         </SubContainer>
       </ItemContainer>
       <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.125" mindeteriorationdelay="120" maxdeteriorationdelay="720" MinDeteriorationCondition="10" minsabotagecondition="10" RepairThreshold="75" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairScrewdriver" hudpriority="10">
@@ -521,8 +831,6 @@
         </StatusEffect>-->
       </Repairable>
     </Item>
-  </Override>
-  <Override>
     <Item name="Slow Nuclear Reactor (Small)" identifier="ekdockyard_reactorslow_small" tags="reactor,donttakeitems,containradiation" type="Reactor" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2" description="Nuclear power generation design which is designed for high-mass reaction and efficient usage of fuel at sub-critical levels.">
       <trigger />
       <Sprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactorslow_small.png" sourcerect="0,0,384,344" origin="0.5,0.45" depth="0.8" />
@@ -530,6 +838,10 @@
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactorslow_small.png" sourcerect="384,0,384,344" depth="0.8" origin="0.5,0.45" maxcondition="80" fadein="true" />
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactorslow_small.png" sourcerect="0,352,384,344" depth="0.8" origin="0.5,0.45" maxcondition="0" />
       <aitarget sightrange="500" soundrange="2500" />
+      <SwappableItem price="65000" origin="264,353" swapidentifier="swapreactor">
+        <!--<ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />-->
+        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266" />
+      </SwappableItem>
       <Reactor canbeselected="true" firedelay="17.5" meltdowndelay="60" maxpoweroutput="5000" fuelconsumptionrate="0.05" vulnerabletoemp="false" msg="ItemMsgInteractSelect">
         <StatusEffect type="InWater" target="This" condition="-0.5" comparison="And">
           <Conditional condition="gt 10" />
@@ -540,11 +852,40 @@
         </StatusEffect>
         <!-- produce heat around reactor in a 7.5m radius if the temperature is high -->
         <StatusEffect type="OnActive" target="This" interval="0.9" comparison="And">
-      <!-- <Hook name="EnhancedReactors.Disable" /> -->
+          <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional temperature="gt 40" />
           <Explosion range="750" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false" playtinnitus="false">
             <Affliction identifier="overheating" strength="0.7" />
           </Explosion>
+        </StatusEffect>
+        <!-- a 2/20 chance to cause a reactor malfunction if the reactor is active and its condition is below 65 when it's not flooded -->
+        <StatusEffect type="OnActive" target="This" interval="14.9" SpawnItemRandomly="True" comparison="And">
+          <Conditional InWater="false" />
+          <Conditional temperature="gt 1" />
+          <Conditional condition="lte 65" />
+          <!-- 18/20 chance to do nothing -->
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <SpawnItem identifier="effect_none" spawnposition="ThisInventory" />
+          <!-- 1/20 chance to cause reduce the turbine output and disable automatic control -->
+          <SpawnItem identifier="effect_reactormalfunction1" spawnposition="ThisInventory" />
+          <!-- 1/20 chance to cause a temperature increase with blocked manual control -->
+          <SpawnItem identifier="effect_reactormalfunction2" spawnposition="ThisInventory" />
         </StatusEffect>
         <GuiFrame relativesize="0.5,0.45" minsize="700,350" maxsize="2688,1166" anchor="Center" relativeoffset="0.1,0" style="ItemUI" />
         <GraphLine texture="Content/Items/Reactor/graphLine.png">
@@ -727,12 +1068,135 @@
         <Containable items="huskfigurine">
           <StatusEffect type="OnContaining" target="This" AvailableFuel="0" disabledeltatime="true" />
         </Containable>
+        <!-- Reactor leaking radiation when damaged, based on availablefuel -->
+        <!-- 11 small fuel, small damage -->
+        <Containable items="fuelroditem">
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 10" />
+            <Conditional AvailableFuel="lt 200" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 75" />
+            <Conditional conditionpercentage="gte 50" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.3" />
+              <Affliction identifier="contaminated" strength="0.3" />
+              <Affliction identifier="radiationsounds" strength="2" />
+              <Affliction identifier="overheating" strength="0.12" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 12 small fuel, medium damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 10" />
+            <Conditional AvailableFuel="lt 200" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 50" />
+            <Conditional conditionpercentage="gte 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.6" />
+              <Affliction identifier="contaminated" strength="0.6" />
+              <Affliction identifier="radiationsounds" strength="4" />
+              <Affliction identifier="overheating" strength="0.24" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 13 small fuel, big damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 10" />
+            <Conditional AvailableFuel="lt 200" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.9" />
+              <Affliction identifier="contaminated" strength="0.9" />
+              <Affliction identifier="radiationsounds" strength="6" />
+              <Affliction identifier="overheating" strength="0.36" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 21 medium fuel, small damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 200" />
+            <Conditional AvailableFuel="lt 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 75" />
+            <Conditional conditionpercentage="gte 50" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.450" />
+              <Affliction identifier="contaminated" strength="0.450" />
+              <Affliction identifier="radiationsounds" strength="4" />
+              <Affliction identifier="overheating" strength="0.3" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 22 medium fuel, medium damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 200" />
+            <Conditional AvailableFuel="lt 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 50" />
+            <Conditional conditionpercentage="gte 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.9" />
+              <Affliction identifier="contaminated" strength="0.9" />
+              <Affliction identifier="radiationsounds" strength="6" />
+              <Affliction identifier="overheating" strength="0.6" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 23 medium fuel, big damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 200" />
+            <Conditional AvailableFuel="lt 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="0.1350" />
+              <Affliction identifier="contaminated" strength="0.1350" />
+              <Affliction identifier="radiationsounds" strength="8" />
+              <Affliction identifier="overheating" strength="0.9" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 31 big fuel, small damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 75" />
+            <Conditional conditionpercentage="gte 50" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="1.2" />
+              <Affliction identifier="contaminated" strength="1.2" />
+              <Affliction identifier="radiationsounds" strength="8" />
+              <Affliction identifier="overheating" strength="0.48" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 32 big fuel, medium damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 50" />
+            <Conditional conditionpercentage="gte 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="2.4" />
+              <Affliction identifier="contaminated" strength="2.4" />
+              <Affliction identifier="radiationsounds" strength="16" />
+              <Affliction identifier="overheating" strength="0.96" />
+            </Explosion>
+          </StatusEffect>
+          <!-- 33 big fuel, big damage -->
+          <StatusEffect type="OnContaining" target="This" interval="0.3" AllowWhenBroken="true" comparison="And">
+            <Conditional AvailableFuel="gte 300" />
+            <Conditional HasTag="eq activefuelrod" targetcontaineditem="true" />
+            <Conditional conditionpercentage="lt 25" />
+            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+              <Affliction identifier="radiationsickness" strength="3.6" />
+              <Affliction identifier="contaminated" strength="3.6" />
+              <Affliction identifier="radiationsounds" strength="24" />
+              <Affliction identifier="overheating" strength="1.44" />
+            </Explosion>
+          </StatusEffect>
+        </Containable>
       </ItemContainer>
       <!-- invisible inventory slot for the critical state effect item -->
       <ItemContainer capacity="1" maxstacksize="1" canbeselected="false">
         <Containable identifier="effect_reactorcritical" />
         <SubContainer capacity="1" maxstacksize="1">
-          <Containable identifier="effect_reactortempincrease" />
+          <Containable identifier="reactoreffect" />
         </SubContainer>
       </ItemContainer>
       <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.125" mindeteriorationdelay="120" maxdeteriorationdelay="720" MinDeteriorationCondition="10" minsabotagecondition="10" RepairThreshold="75" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairScrewdriver" hudpriority="10">
