@@ -14,12 +14,24 @@
 
 - TODO: Fixed being unable to craft quality volatile fulgurium fuel rods  
 
-- Added basic compatibility for the Home & Harbor DLC (Make sure to place Fuel Rod Crates in Fuel Rod Crate Shelves next to your outpost reactor!)
--- Singularity Reactor is still WIP and doesn't feature any radiation leaking on damage yet
-- Fixed hidden effect items lingering in a deconstructor after deconstructing an irradiated corpse
-- Fixed enemy submarine power issues
-- Fixed fuel rods not passively losing condition in wreck reactors
-- Made uranium compatible with the scrap cannon
-- Reverted fuel rod identifiers back to vanilla for item quality support and better DLC compatibility (Your current fuel rods will convert automatically), however pre-placed fuel rods will now drop out of incompatible containers such as Exosuits or RFA instead of getting converted to the appropriate fuel (Just use the rod to craft the fuel manually instead)
+- Added basic compatibility for the Home & Harbor DLC. (Make sure to place Fuel Rod Crates in Fuel Rod Crate Shelves next to your outpost reactor!)
+-- Added Fuel Rod Crate Shelf to the Device Catalog.
+-- Added Decontamination Shower to the Device Catalog.
+-- You can swap to any reactor (except Singularity) on your outpost. Each provides different amounts of max power.
+--- (Mini = 2500, 1 Slot | Small = 5000, 2 Slots | Slow Small = 5000, 2 Slots, 4x reduced consumption | Regular = 10000, 4 Slots | Outpost Reactor = 20000, 4 Slots)
+-- Singularity Reactor is still WIP and doesn't feature any malfunctions, repair failures or radiation leaking on damage yet.
+-- Custom Reactors don't have unique icons yet.
+- Added fuel rod slot icon to Tongs.
+- Changed wreck reactors to also contain radiation if repaired.
+- Changed wreck reactors to always have a risk of malfunctioning, even if fully repaired.
+- Fixed Mini, Small and Slow Small reactors not featuring malfunctions.
+- Fixed hidden effect items lingering in a deconstructor after deconstructing an irradiated corpse.
+- Fixed enemy submarine power issues.
+- Fixed fuel rods not passively losing condition in wreck reactors. (They will always activate and passively lose condition while in wreck reactors)
+- Fixed Fuel Rod Crate Shelf not displaying contained crates in the corresponding slot. 
+- Made uranium compatible with the scrap cannon.
+- Reverted fuel rod identifiers back to vanilla for item quality support and better DLC compatibility (Your current fuel rods will convert automatically), however pre-placed fuel rods will now drop out of incompatible containers such as Exosuits or RFA instead of getting converted to the appropriate fuel. (Just use the rod to craft the fuel manually instead)
+-- This change fixes the issue of enemy submarines spawning unlimited fuel rods which reduced performance the longer you played in the level.
 
 - By hUbert2: Optimized the XML significantly (Lua code is now disabled as the XML performs better now)
+-- Radiation leaking from reactors is now simplified. This means the amount of rods inside the reactor don't affect the amount of radiation leaking. Only the amount of overall radioactivity combined from rods contained and the amount of damage to the reactor now affect how much radiation is leaking.
