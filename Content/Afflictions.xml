@@ -448,6 +448,11 @@
         maxfacetint="255,180,180,200"
         minbodytint="255,180,180,0"
         maxbodytint="255,180,180,200">
+        <!-- since so many people still think this affliction affects bots despite it only affecting players, we now just instantly remove it from bots -->
+        <StatusEffect target="Character" interval="0.1" disabledeltatime="true">
+          <Conditional IsBot="true" />
+          <ReduceAffliction identifier="overheating" amount="1000" />
+        </StatusEffect>
         <StatusEffect target="Character" interval="0.5" disabledeltatime="true">
           <Conditional InWater="true" />
           <ReduceAffliction identifier="overheating" amount="1.5" />
@@ -462,6 +467,11 @@
         maxfacetint="255,180,180,200"
         minbodytint="255,180,180,200"
         maxbodytint="255,180,180,200">
+        <!-- since so many people still think this affliction affects bots despite it only affecting players, we now just instantly remove it from bots -->
+        <StatusEffect target="Character" interval="0.1" disabledeltatime="true">
+          <Conditional IsBot="true" />
+          <ReduceAffliction identifier="overheating" amount="1000" />
+        </StatusEffect>
         <StatusEffect target="Character" interval="0.5" disabledeltatime="true">
           <Conditional InWater="true" />
           <ReduceAffliction identifier="overheating" amount="1.5" />
