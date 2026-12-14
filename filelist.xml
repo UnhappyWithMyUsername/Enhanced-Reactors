@@ -6,6 +6,7 @@
   <FileGroup>
     <Conditional dependencies="home_and_harbor" />
     <Item file="%ModDir%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.xml" />
+    <UIStyle file="%ModDir%/Content/UI/style.xml" />
   </FileGroup>
 
   <Afflictions file="%ModDir%/Content/Afflictions.xml" />
