@@ -52,4 +52,6 @@
 <afflictioncauseofdeath.overheating>Burned to death.</afflictioncauseofdeath.overheating>
 <afflictioncauseofdeathself.overheating>You have burned to death.</afflictioncauseofdeathself.overheating>
 
+<!-- Catalog -->
+<catalog.reactorroom>Reactor Room</catalog.reactorroom>
 </infotexts>
