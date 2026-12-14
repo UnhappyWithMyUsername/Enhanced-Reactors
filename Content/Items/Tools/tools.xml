@@ -249,6 +249,7 @@
         <RequiredItems items="reactorfuel,emptyfuelrod" type="Contained" />
       </RangedWeapon>
       <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="false" slotsperrow="1" itempos="35,-3" containedspritedepths="0.601" msg="ItemMsgInteractSelect">
+        <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="192,448,64,64" origin="0.5,0.5" />
         <Containable items="reactorfuel,emptyfuelrod"/>
       </ItemContainer>
     </Item>
@@ -1087,7 +1088,7 @@
       <LightComponent ison="true" range="50.0" lightcolor="200,225,255,20" flicker="0.2" flickerspeed="0.1" castshadows="false" alphablend="false" allowingameediting="false" powerconsumption="0" AllowWhenBroken="true">
         <IsActive HasTag="neq disabled" />
         <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
-        <StatusEffect type="OnActive" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
+        <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
           <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -1101,7 +1102,7 @@
           </Explosion>
         </StatusEffect>
         <!-- create an invisible explosion to apply variable amount of afflictions to nearby characters depending on the condition of the reactor -->
-        <StatusEffect type="OnActive" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
+        <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
           <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1114,7 +1115,7 @@
             <Affliction identifier="overheating" strength="0.02" />
           </Explosion>
         </StatusEffect>
-        <StatusEffect type="OnActive" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
+        <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
           <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1127,7 +1128,7 @@
             <Affliction identifier="overheating" strength="0.4" />
           </Explosion>
         </StatusEffect>
-        <StatusEffect type="OnActive" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
+        <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
           <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
