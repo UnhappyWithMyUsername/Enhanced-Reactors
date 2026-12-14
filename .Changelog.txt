@@ -12,8 +12,6 @@
 
 ------------------------------Changelog:------------------------------
 
-- TODO: Fixed being unable to craft quality volatile fulgurium fuel rods  
-
 - Added basic compatibility for the Home & Harbor DLC. (Make sure to place Fuel Rod Crates in Fuel Rod Crate Shelves next to your outpost reactor!)
 -- Added Fuel Rod Crate Shelf to the Device Catalog.
 -- Added Decontamination Shower to the Device Catalog.
