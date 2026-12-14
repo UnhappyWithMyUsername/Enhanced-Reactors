@@ -1,14 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="Enhanced Reactors" modversion="1.0.36" corepackage="False" steamworkshopid="3045796581" gameversion="1.13.4.0">
-  <Dependency identifier="home_and_harbor" isoptional="true" order="Above" steamappids="3714450" />
-  <Dependency identifier="immersive_repairs" isoptional="true" order="Above" ids="3114087512" />
-
+<contentpackage name="Enhanced Reactors" modversion="1.0.37" corepackage="False" steamworkshopid="3045796581" gameversion="1.15.38.1" AccentColor="{R:255 G:255 B:255 A:255}">
+  <Dependency identifier="home_and_harbor" names="" ids="" SteamAppIds="3714450" isoptional="True" order="Above" />
+  <Dependency identifier="immersive_repairs" names="" ids="3114087512" SteamAppIds="" isoptional="True" order="Above" />
   <FileGroup>
-    <Conditional dependencies="home_and_harbor" />
+    <Conditional dependencies="home_and_harbor" operator="Or" />
     <Item file="%ModDir%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.xml" />
     <UIStyle file="%ModDir%/Content/UI/style.xml" />
   </FileGroup>
-
   <Afflictions file="%ModDir%/Content/Afflictions.xml" />
   <Item file="%ModDir%/Content/Items/Containers/containers.xml" />
   <Item file="%ModDir%/Content/Items/Effects/effects.xml" />
