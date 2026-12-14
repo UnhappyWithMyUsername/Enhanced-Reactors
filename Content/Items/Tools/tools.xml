@@ -249,11 +249,12 @@
         <RequiredItems items="reactorfuel,emptyfuelrod" type="Contained" />
       </RangedWeapon>
       <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="false" slotsperrow="1" itempos="35,-3" containedspritedepths="0.601" msg="ItemMsgInteractSelect">
+        <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="192,448,64,64" origin="0.5,0.5" />
         <Containable items="reactorfuel,emptyfuelrod"/>
       </ItemContainer>
     </Item>
     <!-- vanilla fuelrod replaces itself with modded variant or nuclear cartridge, depending on where it is located for compatibility with preplaced items -->
-    <Item hideinmenus="true" name="" identifier="fuelrod" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <Item hideinmenus="true" name="" identifier="uraniumfuelrod_er" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="576,64,64,64" origin="0.5,0.5" />
       <Sprite texture="Content/Items/Tools/tools.png" depth="0.55" sourcerect="410,1,19,68" />
       <Body radius="6" height="55" density="13" />
@@ -270,19 +271,21 @@
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
           <Conditional HasTag="neq gun" targetcontainer="true" />
           <Remove />
-          <SpawnItem identifier="uraniumfuelrod_er" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+          <SpawnItem identifier="fuelrod" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
+        <!-- TODO: BUG the game spawns a regular ass fuel rod if it detects a NPC sub has "no fuel", so currently it keeps spawning this rod which spawns more rods.
+        I "fixed" it by making the rod invisible instead -->
         <!-- remove the fuelrod and spawn a uraniumfuelrod in its place if it's not contained -->
-        <StatusEffect type="OnNotContained" target="This" delay="0.1" disabledeltatime="true" stackable="false" oneshot="true">
-          <Remove />
-          <SpawnItem identifier="uraniumfuelrod_er" spawnposition="This" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+        <StatusEffect type="OnNotContained" target="This" delay="0.1" disabledeltatime="true" stackable="false" oneshot="true" noninteractable="true" HiddenInGame="true" dontcleanup="true" spritecolor="0,0,0,0">
+          <!-- <Remove /> -->
+          <SpawnItem identifier="fuelrod" spawnposition="This" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
       </ItemComponent>
       <Holdable handle1="0,0" slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10" />
       <AiTarget sightrange="4000"/>
     </Item>
     <!-- vanilla fuelrod replaces itself with modded variant or nuclear cartridge, depending on where it is located for compatibility with preplaced items -->
-    <Item hideinmenus="true" name="" identifier="thoriumfuelrod" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <Item hideinmenus="true" name="" identifier="thoriumfuelrod_er" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="384,64,64,64" origin="0.5,0.5" />
       <Sprite texture="Content/Items/Tools/tools.png" depth="0.55" sourcerect="452,1,19,68" />
       <Body radius="6" height="55" density="13" />
@@ -299,19 +302,19 @@
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
           <Conditional HasTag="neq gun" targetcontainer="true" />
           <Remove />
-          <SpawnItem identifier="thoriumfuelrod_er" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+          <SpawnItem identifier="thoriumfuelrod" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
         <!-- remove the fuelrod and spawn a uraniumfuelrod in its place if it's not contained -->
         <StatusEffect type="OnNotContained" target="This" delay="0.1" disabledeltatime="true" stackable="false" oneshot="true">
           <Remove />
-          <SpawnItem identifier="thoriumfuelrod_er" spawnposition="This" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+          <SpawnItem identifier="thoriumfuelrod" spawnposition="This" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
       </ItemComponent>
       <Holdable handle1="0,0" slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10" />
       <AiTarget sightrange="4000"/>
     </Item>
     <!-- vanilla fuelrod replaces itself with modded variant or nuclear cartridge, depending on where it is located for compatibility with preplaced items -->
-    <Item hideinmenus="true" name="" identifier="fulguriumfuelrod" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <Item hideinmenus="true" name="" identifier="fulguriumfuelrod_er" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="640,64,64,64" origin="0.5,0.5" />
       <Sprite texture="Content/Items/Tools/tools.png" depth="0.55" sourcerect="431,1,19,68" />
       <Body radius="6" height="55" density="13" />
@@ -328,19 +331,19 @@
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
           <Conditional HasTag="neq gun" targetcontainer="true" />
           <Remove />
-          <SpawnItem identifier="fulguriumfuelrod_er" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+          <SpawnItem identifier="fulguriumfuelrod" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
         <!-- remove the fuelrod and spawn a uraniumfuelrod in its place if it's not contained -->
         <StatusEffect type="OnNotContained" target="This" delay="0.1" disabledeltatime="true" stackable="false" oneshot="true">
           <Remove />
-          <SpawnItem identifier="fulguriumfuelrod_er" spawnposition="This" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+          <SpawnItem identifier="fulguriumfuelrod" spawnposition="This" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
       </ItemComponent>
       <Holdable handle1="0,0" slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10" />
       <AiTarget sightrange="4000"/>
     </Item>
     <!-- vanilla fuelrod replaces itself with modded variant or nuclear cartridge, depending on where it is located for compatibility with preplaced items -->
-    <Item hideinmenus="true" name="" identifier="fulguriumfuelrodvolatile" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,255,255,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <Item hideinmenus="true" name="" identifier="fulguriumfuelrodvolatile_er" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,255,255,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <InventoryIcon texture="Content/Items/JobGear/TalentGear.png" sourcerect="67,176,62,61" origin="0.5,0.5" />
       <Sprite texture="Content/Items/JobGear/TalentGear.png" depth="0.55" sourcerect="190,60,20,71" origin="0.5,0.5" />
       <Body radius="6" height="55" density="13" />
@@ -370,12 +373,12 @@
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
           <Conditional HasTag="neq gun" targetcontainer="true" />
           <Remove />
-          <SpawnItem identifier="fulguriumfuelrodvolatile_er" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+          <SpawnItem identifier="fulguriumfuelrodvolatile" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
         <!-- remove the fuelrod and spawn a uraniumfuelrod in its place if it's not contained -->
         <StatusEffect type="OnNotContained" target="This" delay="0.1" disabledeltatime="true" stackable="false" oneshot="true">
           <Remove />
-          <SpawnItem identifier="fulguriumfuelrodvolatile_er" spawnposition="This" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+          <SpawnItem identifier="fulguriumfuelrodvolatile" spawnposition="This" spawnifcantbecontained="true" spawnifinventoryfull="true" />
         </StatusEffect>
       </ItemComponent>
       <Holdable handle1="0,0" slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10" />
@@ -383,7 +386,7 @@
     </Item>
 
     <!-- cargoscooter tag is used to prevent storing the fuel rod in metal crates -->
-    <Item name="" nameidentifier="fuelrod" descriptionidentifier="fuelrod" identifier="uraniumfuelrod_er" Category="Fuel" Tags="fuelrod,fuelroditem,mediumitem,reactorfuel,fuelroduranium,cargoscooter,mountableweapon" maxstacksize="8" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <Item name="" nameidentifier="fuelrod" descriptionidentifier="fuelrod" identifier="fuelrod" Category="Fuel" Tags="fuelrod,fuelroditem,mediumitem,reactorfuel,fuelroduranium,cargoscooter,mountableweapon" maxstacksize="8" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <PreferredContainer primary="fuelrodcrate" secondary="reactorcab"/>
       <PreferredContainer secondary="fuelrodcontainer" minamount="1" maxamount="3" spawnprobability="0.4"/>
       <PreferredContainer secondary="nucleargun" minamount="1" maxamount="1" spawnprobability="1"/>
@@ -424,7 +427,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -433,7 +436,7 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -445,12 +448,10 @@
           <SpawnItem identifier="emptyfuelrod" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" condition="0" />
         </StatusEffect>
         <!-- slowly drain the fuel rod over time if the fission process was started | disabled inside reactors to allow reactors set to not consume fuel and beacon missions to play out normally unless condition is 0 -->
-        <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="And">
-          <Conditional HasTag="neq reactor" targetcontainer="true" />
-        </StatusEffect>
         <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="Or">
+          <Conditional HasTag="neq reactor" targetcontainer="true" />
           <Conditional HasTag="eq wreckreactor" targetcontainer="true" />
-          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="true" />
+          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="True" />
         </StatusEffect>
         <!-- create smoke and underwater bubble particles and an explosion that deals high item and structure damage to anything within 1m, if fission process was started and the fuel rod is not contained and not in water -->
         <StatusEffect type="OnNotContained" target="This" interval="0.2" comparison="And">
@@ -459,21 +460,11 @@
           <ParticleEmitter particle="smoke" particlespersecond="50" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
           <ParticleEmitter particle="damagebubbles" particlespersecond="50" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
         </StatusEffect>
-        <!-- spawn items that delete themselves randomly with a chance of 1/20 each second for an item to spawn that causes a fire to make the fuel rod randomly start fires if it's not contained and the fission process was started -->
-        <StatusEffect type="OnNotContained" target="This" interval="1.0" SpawnItemRandomly="True" comparison="And">
+        <!-- spawn items that delete themselves randomly with a chance of 1/10 every 2 seconds for an item to spawn that causes a fire to make the fuel rod randomly start fires if it's not contained and the fission process was started -->
+        <StatusEffect type="OnNotContained" target="This" interval="2.0" SpawnItemRandomly="True" comparison="And">
           <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional InWater="false" />
           <Conditional HasTag="eq activefuelrod" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
@@ -490,7 +481,7 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="OnActive" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -502,6 +493,12 @@
         <StatusEffect type="OnContained" target="This" IsOn="True" settags="activefuelrod,provocative" setvalue="True" comparison="And" interval="1.1" oneshot="true">
           <Conditional HasTag="eq reactor" targetcontainer="True" />
           <Conditional fissionrate="gt 1.0" targetcontainer="True" />
+          <SpawnItem identifier="effect_active_fuelrod_er" spawnposition="ThisInventory" spawnifinventoryfull="false" />
+        </StatusEffect>
+        <!-- activate the LightComponent to trigger the OnActive StatusEffects and visualize that the fission process has started when the fuel rod was used inside an active singularity reactor -->
+        <StatusEffect type="OnContained" target="This" IsOn="True" settags="activefuelrod,provocative" setvalue="True" comparison="And" interval="1.1" oneshot="true">
+          <Conditional HasTag="eq reactor" targetcontainer="True" />
+          <Conditional feedingrate="gt 1.0" targetcontainer="True" />
           <SpawnItem identifier="effect_active_fuelrod_er" spawnposition="ThisInventory" spawnifinventoryfull="false" />
         </StatusEffect>
         <!-- activate the LightComponent to trigger the OnActive StatusEffects and visualize that the fission process has started when the fuel rod was spawned inside a wreck reactor -->
@@ -546,62 +543,23 @@
         <Containable identifier="effect_active_fuelrod_er">
           <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
           <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
+        <!-- <Hook name="EnhancedReactors.Disable" /> -->
             <Conditional HasTag="eq activefuelrod" />
             <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
             <Conditional HasTag="neq containradiation" targetcontainer="true" />
             <Conditional HasStatusTag="neq containradiation" targetcontainer="true" />
-            <Explosion range="1500" itemdamage="1.35" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+            <Explosion range="999" itemdamage="1.35" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
               <Affliction identifier="radiationsickness" strength="3.0" />
               <Affliction identifier="contaminated" strength="3.0" />
               <Affliction identifier="radiationsounds" strength="5.0" />
               <Affliction identifier="overheating" strength="0.7" />
             </Explosion>
           </StatusEffect>
-          <!-- create an invisible explosion to apply variable amount of afflictions to nearby characters depending on the condition of the reactor -->
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 75" targetcontainer="true" />
-            <Conditional conditionpercentage="gte 50" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.15" />
-              <Affliction identifier="contaminated" strength="0.15" />
-              <Affliction identifier="radiationsounds" strength="0.9" />
-              <Affliction identifier="overheating" strength="0.06" />
-            </Explosion>
-          </StatusEffect>
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 50" targetcontainer="true" />
-            <Conditional conditionpercentage="gte 25" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.3" />
-              <Affliction identifier="contaminated" strength="0.3" />
-              <Affliction identifier="radiationsounds" strength="1.9" />
-              <Affliction identifier="overheating" strength="0.12" />
-            </Explosion>
-          </StatusEffect>
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 25" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.45" />
-              <Affliction identifier="contaminated" strength="0.45" />
-              <Affliction identifier="radiationsounds" strength="2.9" />
-              <Affliction identifier="overheating" strength="0.18" />
-            </Explosion>
-          </StatusEffect>
         </Containable>
       </ItemContainer>
     </Item>
     <!-- cargoscooter tag is used to prevent storing the fuel rod in metal crates -->
-    <Item name="" nameidentifier="thoriumfuelrod" descriptionidentifier="thoriumfuelrod" identifier="thoriumfuelrod_er" Category="Fuel" Tags="thoriumfuelrod,fuelroditem,mediumitem,reactorfuel,fuelrodthorium,cargoscooter,mountableweapon" maxstacksize="8" cargocontaineridentifier="fuelrodcrate" health="200" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <Item name="" nameidentifier="thoriumfuelrod" descriptionidentifier="thoriumfuelrod" identifier="thoriumfuelrod" Category="Fuel" Tags="thoriumfuelrod,fuelroditem,mediumitem,reactorfuel,fuelrodthorium,cargoscooter,mountableweapon" maxstacksize="8" cargocontaineridentifier="fuelrodcrate" health="200" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <PreferredContainer primary="fuelrodcrate" secondary="reactorcab"/>
       <PreferredContainer secondary="fuelrodcontainer" minamount="1" maxamount="2" spawnprobability="0.2"/>
       <PreferredContainer secondary="wreckreactorcab,abandonedreactorcab" amount="1" spawnprobability="0.1"/>
@@ -641,7 +599,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -650,7 +608,7 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -662,35 +620,23 @@
           <SpawnItem identifier="emptyfuelrod" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" condition="0" />
         </StatusEffect>
         <!-- slowly drain the fuel rod over time if the fission process was started | disabled inside reactors to allow reactors set to not consume fuel and beacon missions to play out normally unless condition is 0 -->
-        <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="And">
-          <Conditional HasTag="neq reactor" targetcontainer="true" />
-        </StatusEffect>
         <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="Or">
+          <Conditional HasTag="neq reactor" targetcontainer="true" />
           <Conditional HasTag="eq wreckreactor" targetcontainer="true" />
-          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="true" />
+          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="True" />
         </StatusEffect>
-        <!-- create smoke particles and an explosion that deals high item and structure damage to anything within 1m, if fission process was started and the fuel rod is not contained and not in water -->
+        <!-- create particles and an explosion that deals high item and structure damage to anything within 1m, if fission process was started and the fuel rod is not contained and not in water -->
         <StatusEffect type="OnNotContained" target="This" interval="0.2" comparison="And">
           <Conditional HasTag="eq activefuelrod" />
           <Explosion range="100" itemdamage="1.5" structuredamage="1.5" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false" />
           <ParticleEmitter particle="smoke" particlespersecond="50" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
           <ParticleEmitter particle="damagebubbles" particlespersecond="50" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
         </StatusEffect>
-        <!-- spawn items that delete themselves randomly with a chance of 1/20 each second for an item to spawn that causes a fire to make the fuel rod randomly start fires if it's not contained and the fission process was started -->
-        <StatusEffect type="OnNotContained" target="This" interval="1.0" SpawnItemRandomly="True" comparison="And">
+        <!-- spawn items that delete themselves randomly with a chance of 1/10 every 2 seconds for an item to spawn that causes a fire to make the fuel rod randomly start fires if it's not contained and the fission process was started -->
+        <StatusEffect type="OnNotContained" target="This" interval="2.0" SpawnItemRandomly="True" comparison="And">
           <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional InWater="false" />
           <Conditional HasTag="eq activefuelrod" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
@@ -706,7 +652,7 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="OnActive" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -761,7 +707,7 @@
         <Containable identifier="effect_active_fuelrod_er">
           <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
           <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
+        <!-- <Hook name="EnhancedReactors.Disable" /> -->
             <Conditional HasTag="eq activefuelrod" />
             <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
             <Conditional HasTag="neq containradiation" targetcontainer="true" />
@@ -772,50 +718,11 @@
               <Affliction identifier="overheating" strength="1.02" />
             </Explosion>
           </StatusEffect>
-          <!-- create an invisible explosion to apply variable amount of afflictions to nearby characters depending on the condition of the reactor -->
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 75" targetcontainer="true" />
-            <Conditional conditionpercentage="gte 50" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.075" />
-              <Affliction identifier="contaminated" strength="0.075" />
-              <Affliction identifier="radiationsounds" strength="0.9" />
-              <Affliction identifier="overheating" strength="0.09" />
-            </Explosion>
-          </StatusEffect>
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 50" targetcontainer="true" />
-            <Conditional conditionpercentage="gte 25" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.15" />
-              <Affliction identifier="contaminated" strength="0.15" />
-              <Affliction identifier="radiationsounds" strength="1.9" />
-              <Affliction identifier="overheating" strength="0.18" />
-            </Explosion>
-          </StatusEffect>
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 25" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.225" />
-              <Affliction identifier="contaminated" strength="0.225" />
-              <Affliction identifier="radiationsounds" strength="2.9" />
-              <Affliction identifier="overheating" strength="0.27" />
-            </Explosion>
-          </StatusEffect>
         </Containable>
       </ItemContainer>
     </Item>
     <!-- cargoscooter tag is used to prevent storing the fuel rod in metal crates -->
-    <Item name="" nameidentifier="fulguriumfuelrod" descriptionidentifier="fulguriumfuelrod" identifier="fulguriumfuelrod_er" Category="Fuel" Tags="fulguriumfuelrod,fuelroditem,mediumitem,reactorfuel,fuelrodfulgurium,cargoscooter,mountableweapon" maxstacksize="8" cargocontaineridentifier="fuelrodcrate" health="150" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <Item name="" nameidentifier="fulguriumfuelrod" descriptionidentifier="fulguriumfuelrod" identifier="fulguriumfuelrod" Category="Fuel" Tags="fulguriumfuelrod,fuelroditem,mediumitem,reactorfuel,fuelrodfulgurium,cargoscooter,mountableweapon" maxstacksize="8" cargocontaineridentifier="fuelrodcrate" health="150" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <PreferredContainer primary="fuelrodcrate" secondary="reactorcab"/>
       <PreferredContainer secondary="fuelrodcontainer" amount="1" spawnprobability="0.1"/>
       <PreferredContainer secondary="wreckreactorcab,abandonedreactorcab" amount="1" spawnprobability="0.2"/>
@@ -855,7 +762,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -864,7 +771,7 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -876,12 +783,10 @@
           <SpawnItem identifier="emptyfuelrod" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" condition="0" />
         </StatusEffect>
         <!-- slowly drain the fuel rod over time if the fission process was started | disabled inside reactors to allow reactors set to not consume fuel and beacon missions to play out normally unless condition is 0 -->
-        <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="And">
-          <Conditional HasTag="neq reactor" targetcontainer="true" />
-        </StatusEffect>
         <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="Or">
+          <Conditional HasTag="neq reactor" targetcontainer="true" />
           <Conditional HasTag="eq wreckreactor" targetcontainer="true" />
-          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="true" />
+          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="True" />
         </StatusEffect>
         <!-- create smoke and underwater bubble particles and an explosion that deals high item and structure damage to anything within 1m, if fission process was started and the fuel rod is not contained and not in water -->
         <StatusEffect type="OnNotContained" target="This" interval="0.2" comparison="And">
@@ -890,21 +795,11 @@
           <ParticleEmitter particle="smoke" particlespersecond="75" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
           <ParticleEmitter particle="damagebubbles" particlespersecond="75" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
         </StatusEffect>
-        <!-- spawn items that delete themselves randomly with a chance of 1/20 each second for an item to spawn that causes a fire to make the fuel rod randomly start fires if it's not contained and the fission process was started -->
-        <StatusEffect type="OnNotContained" target="This" interval="1.0" SpawnItemRandomly="True" comparison="And">
+        <!-- spawn items that delete themselves randomly with a chance of 1/10 every 2 seconds for an item to spawn that causes a fire to make the fuel rod randomly start fires if it's not contained and the fission process was started -->
+        <StatusEffect type="OnNotContained" target="This" interval="2.0" SpawnItemRandomly="True" comparison="And">
           <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional InWater="false" />
           <Conditional HasTag="eq activefuelrod" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
@@ -921,7 +816,7 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="Always" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -976,7 +871,7 @@
         <Containable identifier="effect_active_fuelrod_er">
           <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
           <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
+        <!-- <Hook name="EnhancedReactors.Disable" /> -->
             <Conditional HasTag="eq activefuelrod" />
             <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
             <Conditional HasTag="neq containradiation" targetcontainer="true" />
@@ -987,50 +882,11 @@
               <Affliction identifier="overheating" strength="1.2" />
             </Explosion>
           </StatusEffect>
-          <!-- create an invisible explosion to apply variable amount of afflictions to characters depending on the condition of the reactor -->
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 75" targetcontainer="true" />
-            <Conditional conditionpercentage="gte 50" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.225" />
-              <Affliction identifier="contaminated" strength="0.225" />
-              <Affliction identifier="radiationsounds" strength="1.9" />
-              <Affliction identifier="overheating" strength="0.15" />
-            </Explosion>
-          </StatusEffect>
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 50" targetcontainer="true" />
-            <Conditional conditionpercentage="gte 25" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.45" />
-              <Affliction identifier="contaminated" strength="0.45" />
-              <Affliction identifier="radiationsounds" strength="2.9" />
-              <Affliction identifier="overheating" strength="0.3" />
-            </Explosion>
-          </StatusEffect>
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 25" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.675" />
-              <Affliction identifier="contaminated" strength="0.675" />
-              <Affliction identifier="radiationsounds" strength="3.9" />
-              <Affliction identifier="overheating" strength="0.45" />
-            </Explosion>
-          </StatusEffect>
         </Containable>
       </ItemContainer>
     </Item>
     <!-- cargoscooter tag is used to prevent storing the fuel rod in metal crates -->
-    <Item name="" nameidentifier="fulguriumfuelrodvolatile" descriptionidentifier="fulguriumfuelrodvolatile" identifier="fulguriumfuelrodvolatile_er" category="Fuel" Tags="fulguriumfuelrodvolatile,fuelroditem,mediumitem,reactorfuel,fuelrodvolatilefulgurium,activefuelrod,cargoscooter,mountableweapon" maxstacksize="8" allowasextracargo="true" cargocontaineridentifier="fuelrodcrate" health="400" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <Item name="" nameidentifier="fulguriumfuelrodvolatile" descriptionidentifier="fulguriumfuelrodvolatile" identifier="fulguriumfuelrodvolatile" category="Fuel" Tags="fulguriumfuelrodvolatile,fuelroditem,mediumitem,reactorfuel,fuelrodvolatilefulgurium,activefuelrod,cargoscooter,mountableweapon" maxstacksize="8" allowasextracargo="true" cargocontaineridentifier="fuelrodcrate" health="400" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <PreferredContainer primary="fuelrodcrate" secondary="reactorcab"/>
       <Price baseprice="400" sold="false" displaynonempty="true">
         <Price storeidentifier="merchantoutpost" />
@@ -1054,7 +910,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -1063,7 +919,7 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -1075,12 +931,10 @@
           <SpawnItem identifier="emptyfuelrod" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" condition="0" />
         </StatusEffect>
         <!-- slowly drain the fuel rod over time if the fission process was started | disabled inside reactors to allow reactors set to not consume fuel and beacon missions to play out normally unless condition is 0 -->
-        <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="And">
-          <Conditional HasTag="neq reactor" targetcontainer="true" />
-        </StatusEffect>
         <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="Or">
+          <Conditional HasTag="neq reactor" targetcontainer="true" />
           <Conditional HasTag="eq wreckreactor" targetcontainer="true" />
-          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="true" />
+          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="True" />
         </StatusEffect>
         <!-- create smoke and underwater bubble particles and an explosion that deals high item and structure damage to anything within 1m, if fission process was started and the fuel rod is not contained and not in water -->
         <StatusEffect type="OnNotContained" target="This" interval="0.2" comparison="And">
@@ -1090,21 +944,11 @@
           <ParticleEmitter particle="smoke" particlespersecond="50" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
           <ParticleEmitter particle="damagebubbles" particlespersecond="100" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
         </StatusEffect>
-        <!-- spawn items that delete themselves randomly with a chance of 1/20 each second for an item to spawn that causes a fire to make the fuel rod randomly start fires if it's not contained and the fission process was started -->
-        <StatusEffect type="OnNotContained" target="This" interval="1.0" SpawnItemRandomly="True" comparison="And">
+        <!-- spawn items that delete themselves randomly with a chance of 1/10 every 2 seconds for an item to spawn that causes a fire to make the fuel rod randomly start fires if it's not contained and the fission process was started -->
+        <StatusEffect type="OnNotContained" target="This" interval="2.0" SpawnItemRandomly="True" comparison="And">
           <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional InWater="false" />
           <Conditional HasTag="eq activefuelrod" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
-          <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
           <SpawnItem identifier="effect_none" spawnposition="This" />
@@ -1120,7 +964,7 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="OnActive" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
@@ -1175,54 +1019,15 @@
         <Containable identifier="effect_active_fuelrod_er">
           <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
           <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
+        <!-- <Hook name="EnhancedReactors.Disable" /> -->
             <Conditional HasTag="eq activefuelrod" />
             <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
             <Conditional HasTag="neq containradiation" targetcontainer="true" />
-            <Explosion range="1500" itemdamage="1.5" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+            <Explosion range="999" itemdamage="1.5" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
               <Affliction identifier="radiationsickness" strength="5.4" />
               <Affliction identifier="contaminated" strength="5.4" />
               <Affliction identifier="radiationsounds" strength="6.0" />
               <Affliction identifier="overheating" strength="1.44" />
-            </Explosion>
-          </StatusEffect>
-          <!-- create an invisible explosion to apply variable amount of afflictions to nearby characters depending on the condition of the reactor -->
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 75" targetcontainer="true" />
-            <Conditional conditionpercentage="gte 50" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.3" />
-              <Affliction identifier="contaminated" strength="0.3" />
-              <Affliction identifier="radiationsounds" strength="1.9" />
-              <Affliction identifier="overheating" strength="0.21" />
-            </Explosion>
-          </StatusEffect>
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 50" targetcontainer="true" />
-            <Conditional conditionpercentage="gte 25" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.6" />
-              <Affliction identifier="contaminated" strength="0.6" />
-              <Affliction identifier="radiationsounds" strength="2.9" />
-              <Affliction identifier="overheating" strength="0.42" />
-            </Explosion>
-          </StatusEffect>
-          <StatusEffect type="OnContaining" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-            <Hook name="EnhancedReactors.Disable" />
-            <Conditional HasTag="eq activefuelrod" />
-            <Conditional HasTag="eq reactor" targetcontainer="true" />
-            <Conditional conditionpercentage="lt 25" targetcontainer="true" />
-            <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
-              <Affliction identifier="radiationsickness" strength="0.9" />
-              <Affliction identifier="contaminated" strength="0.9" />
-              <Affliction identifier="radiationsounds" strength="3.9" />
-              <Affliction identifier="overheating" strength="0.63" />
             </Explosion>
           </StatusEffect>
         </Containable>
@@ -1266,7 +1071,7 @@
         <IsActiveConditional HasTag="deconstructor" targetcontainer="true" />
         <!-- tag deconstructors to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+          <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional IsActive="eq true" targetitemcomponent="Deconstructor" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
@@ -1275,27 +1080,21 @@
         <IsActiveConditional HasTag="fabricator" targetcontainer="true" />
         <!-- tag fabricators to contain radiation if they're actively running -->
         <StatusEffect type="OnActive" target="Parent" statuseffecttags="containradiation" duration="0.1" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+          <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional IsActive="eq true" targetitemcomponent="Fabricator" />
           <Conditional Voltage="gt 0.1" />
         </StatusEffect>
       </ItemComponent>
-      <LightComponent range="50.0" lightcolor="200,225,255,20" flicker="0.2" flickerspeed="0.1" castshadows="false" alphablend="false" allowingameediting="false" powerconsumption="0" AllowWhenBroken="true">
-        <IsActive HasTag="activefuelrod" />
-        <!-- check if near a character and tag the item to allow the StatusEffects to trigger | Prevents performance impact when far away from the item -->
-        <StatusEffect type="Always" target="This,NearbyCharacters" range="10000" tags="nearcharacter" interval="1" duration="1.1" comparison="And" AllowWhenBroken="true">
-          <!-- <Hook name="EnhancedReactors.Disable" /> -->
-          <Conditional isPlayer="true" />
-        </StatusEffect>
+      <LightComponent ison="true" range="50.0" lightcolor="200,225,255,20" flicker="0.2" flickerspeed="0.1" castshadows="false" alphablend="false" allowingameediting="false" powerconsumption="0" AllowWhenBroken="true">
+        <IsActive HasTag="neq disabled" />
         <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+          <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
           <Conditional HasTag="neq containradiation" targetcontainer="true" />
           <Conditional HasStatusTag="neq containradiation" targetcontainer="true" />
-          <Explosion range="1500" itemdamage="0.15" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+          <Explosion range="999" itemdamage="0.15" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
             <Affliction identifier="radiationsickness" strength="0.2" />
             <Affliction identifier="contaminated" strength="0.5" />
             <Affliction identifier="radiationsounds" strength="2.0" />
@@ -1304,9 +1103,8 @@
         </StatusEffect>
         <!-- create an invisible explosion to apply variable amount of afflictions to nearby characters depending on the condition of the reactor -->
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+          <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
           <Conditional conditionpercentage="lt 75" targetcontainer="true" />
           <Conditional conditionpercentage="gte 50" targetcontainer="true" />
@@ -1318,9 +1116,8 @@
           </Explosion>
         </StatusEffect>
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+          <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
           <Conditional conditionpercentage="lt 50" targetcontainer="true" />
           <Conditional conditionpercentage="gte 25" targetcontainer="true" />
@@ -1332,9 +1129,8 @@
           </Explosion>
         </StatusEffect>
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+          <!--<Hook name="EnhancedReactors.Disable" />-->
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
           <Conditional conditionpercentage="lt 25" targetcontainer="true" />
           <Explosion range="1000" itemdamage="0.0" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
@@ -1344,11 +1140,9 @@
             <Affliction identifier="overheating" strength="0.06" />
           </Explosion>
         </StatusEffect>
-        <!-- create smoke particles and an explosion that deals high item and structure damage to anything within 1m, if fission process was started and the fuel rod is not contained and not in water -->
+        <!-- create particles and an explosion that deals high item and structure damage to anything within 1m, if fission process was started and the fuel rod is not contained and not in water -->
         <StatusEffect type="OnNotContained" target="This" interval="0.2" comparison="And" AllowWhenBroken="true">
-          <Conditional InWater="false" />
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Explosion range="100" itemdamage="0.15" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false" />
           <ParticleEmitter particle="smoke" particlespersecond="50" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
         </StatusEffect>
@@ -1356,7 +1150,6 @@
         <StatusEffect type="OnNotContained" target="This" interval="0.2" comparison="And" AllowWhenBroken="true">
           <Conditional InWater="true" />
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
           <Explosion range="100" itemdamage="0.15" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false" />
           <ParticleEmitter particle="damagebubbles" particlespersecond="50" scalemin="0.2" scalemax="0.5" anglemin="0" anglemax="359" velocitymin="-10" velocitymax="10" />
         </StatusEffect>
@@ -1368,9 +1161,9 @@
       <Holdable handle1="0,0" slots="RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10">
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="Always" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
-          <Conditional HasStatusTag="eq nearcharacter" />
+          <Conditional HasTag="neq disabled" />
           <Conditional IsPlayer="eq true" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
           <Conditional HasTag="neq containradiation" targetcontainer="true" />
@@ -1485,12 +1278,10 @@
           <SpawnItem identifier="emptyfuelrod" spawnposition="SameInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" condition="0" />
         </StatusEffect>
         <!-- slowly drain the fuel rod over time if the fission process was started | disabled inside reactors to allow reactors set to not consume fuel and beacon missions to play out normally unless condition is 0 -->
-        <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="And">
-          <Conditional HasTag="neq reactor" targetcontainer="true" />
-        </StatusEffect>
         <StatusEffect type="OnActive" target="This" interval="1" condition="-0.05" disabledeltatime="true" comparison="Or">
+          <Conditional HasTag="neq reactor" targetcontainer="true" />
           <Conditional HasTag="eq wreckreactor" targetcontainer="true" />
-          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="true" />
+          <Conditional HasStatusTag="eq wreckreactor" targetcontainer="True" />
         </StatusEffect>
         <!-- check if near a character and tag the item to allow the StatusEffects to trigger | Prevents performance impact when far away from the item -->
         <StatusEffect type="Always" target="This,NearbyCharacters" range="10000" tags="nearcharacter" interval="1" duration="1.1">
@@ -1499,13 +1290,13 @@
         </StatusEffect>
         <!-- create an invisible explosion to apply variable amount of damage and afflictions to nearby items and characters, if the fission process was started and the item is not contained within a container with the tag "containradiation" -->
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="neq deepdivinglarge" targetcontainer="true" />
           <Conditional HasTag="neq containradiation" targetcontainer="true" />
           <Conditional HasStatusTag="neq containradiation" targetcontainer="true" />
-          <Explosion range="1500" itemdamage="1.35" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
+          <Explosion range="999" itemdamage="1.35" structuredamage="0.0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="false" flash="false" underwaterbubble="false">
             <Affliction identifier="radiationsickness" strength="3.0" />
             <Affliction identifier="contaminated" strength="3.0" />
             <Affliction identifier="radiationsounds" strength="5.0" />
@@ -1514,7 +1305,7 @@
         </StatusEffect>
         <!-- create an invisible explosion to apply variable amount of afflictions to nearby characters depending on the condition of the reactor -->
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1529,7 +1320,7 @@
           </Explosion>
         </StatusEffect>
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1544,7 +1335,7 @@
           </Explosion>
         </StatusEffect>
         <StatusEffect type="Always" target="This" interval="0.3" comparison="And" AllowWhenBroken="true">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional HasTag="eq reactor" targetcontainer="true" />
@@ -1608,7 +1399,7 @@
         </StatusEffect>
         <!-- apply burn to the hands when holding the fuel rod if the fission process was started -->
         <StatusEffect type="OnActive" target="This,Character" targetlimbs="LeftHand,RightHand" interval="0.2" disabledeltatime="true" comparison="And">
-          <Hook name="EnhancedReactors.Disable" />
+      <!-- <Hook name="EnhancedReactors.Disable" /> -->
           <Conditional HasTag="eq activefuelrod" />
           <Conditional HasStatusTag="eq nearcharacter" />
           <Conditional IsPlayer="eq true" />

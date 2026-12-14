@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<style>
+  <Override>
+    <!-- CATALOG CATEGORIES -->
+    <ItemCatalogCategory.reactorroom color="169,212,187,255" hovercolor="220,220,220,255" selectedcolor="255,255,255,255" pressedcolor="100,100,100,255" disabledcolor="125,125,125,125">
+      <!-- ID card icon -->
+      <Sprite texture="Content/UI/CommandUIAtlas.png" sourcerect="256,128,128,128" tile="false" maintainaspectratio="true" origin="0.5,0.5"/>
+    </ItemCatalogCategory.reactorroom>
+  </Override>
+</style>

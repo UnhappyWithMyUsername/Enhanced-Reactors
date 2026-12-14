@@ -114,6 +114,10 @@
     <Item name="Fuel Rod Crate Shelf" identifier="fuelrodcrateshelf" tags="container,fuelcratecontainer" description="Can hold up to 2 fuel rod crates." linkable="true" pickdistance="150" waterproof="true" scale="0.5" isshootable="true" requireaimtouse="true" impactsoundtag="impact_metal_heavy">
        <Sprite texture="%ModDir:3045796581%/Content/Items/ER-ItemsAtlas.png" depth="0.785" sourcerect="192,97,119,260" canflipx="false" origin="0.5,0.5" />
       <Body width="117" height="258" density="40" />
+      <CatalogItem catalog="devicecatalog" category="reactorroom" cost="0" maxperoutpost="10">
+        <!--<RequiredResearch identifier="powergrid" />-->
+        <ResourceCost item="steel" amount="3"/>
+      </CatalogItem>
       <Fabricate suitablefabricators="fabricator" requiredtime="15" requiresrecipe="false" amount="1">
         <RequiredSkill identifier="mechanical" level="35" />
         <RequiredItem identifier="steel" amount="3" />
@@ -121,14 +125,14 @@
       <Deconstruct time="5">
         <Item identifier="steel" amount="1" />
       </Deconstruct>
-      <Holdable canbepicked="true" selectkey="Select" pickkey="Action" slots="RightHand+LeftHand" holdpos="50,25" handle1="-10,-20" handle2="10,100" holdangle="-90" msg="ItemMsgDetachWrench" PickingTime="5.0" aimpos="65,-10" attachable="true" aimable="true">
+      <Holdable AttachesToFloor="true" AllowInGameSpriteDepthEditing="true" canbepicked="true" selectkey="Select" pickkey="Action" slots="RightHand+LeftHand" holdpos="50,25" handle1="-10,-20" handle2="10,100" holdangle="-90" msg="ItemMsgDetachWrench" PickingTime="5.0" aimpos="65,-10" attachable="true" aimable="true">
         <RequiredItem items="wrench" type="Equipped" />
         <StatusEffect target="This" type="OnContained">
           <Conditional attached="false" targetitemcomponentname="Holdable" />
           <DropContainedItems />
         </StatusEffect>
       </Holdable>
-      <ItemContainer capacity="2" canbeselected="true" hideitems="false" slotsperrow="1" itempos="59,-73" iteminterval="0,-115" msg="ItemMsgInteractSelect">
+      <ItemContainer capacity="2" canbeselected="true" hideitems="false" slotsperrow="1" itempos="59,-73" iteminterval="0,-115" ItemsUseInventoryPlacement="true" msg="ItemMsgInteractSelect">
         <GuiFrame relativesize="0.125,0.3" anchor="Center" style="ItemUI" />
         <Containable items="fuelrodcrate" />
       </ItemContainer>
