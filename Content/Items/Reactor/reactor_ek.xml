@@ -8,9 +8,9 @@
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_mini.png" sourcerect="272,0,224,256" depth="0.8" origin="0.5,0.5" maxcondition="80" fadein="true" />
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_mini.png" sourcerect="16,256,224,256" depth="0.8" origin="0.5,0.5" maxcondition="0" />
       <aitarget sightrange="500" soundrange="2500" />
-      <SwappableItem price="25000" origin="264,353" swapidentifier="swapreactor">
+      <SwappableItem price="25000" origin="112,246" swapidentifier="swapreactor">
         <!--<ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />-->
-        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266" />
+        <SchematicSprite texture="%ModDir:3045796581%/Content/Items/Reactor/Schematics.png" sourcerect="526,270,224,246" />
       </SwappableItem>
       <Reactor canbeselected="true" firedelay="15" meltdowndelay="30" maxpoweroutput="2500" fuelconsumptionrate="0.05" vulnerabletoemp="false" msg="ItemMsgInteractSelect">
         <StatusEffect type="InWater" target="This" condition="-1.0" comparison="And">
@@ -423,9 +423,9 @@
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_small.png" sourcerect="384,0,384,344" depth="0.8" origin="0.5,0.45" maxcondition="80" fadein="true" />
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactor_small.png" sourcerect="0,352,384,344" depth="0.8" origin="0.5,0.45" maxcondition="0" />
       <aitarget sightrange="500" soundrange="2500" />
-      <SwappableItem price="40000" origin="264,353" swapidentifier="swapreactor">
+      <SwappableItem price="40000" origin="184,353" swapidentifier="swapreactor">
         <!--<ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />-->
-        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266" />
+        <SchematicSprite texture="%ModDir:3045796581%/Content/Items/Reactor/Schematics.png" sourcerect="526,517,368,332" />
       </SwappableItem>
       <Reactor canbeselected="true" firedelay="17.5" meltdowndelay="60" maxpoweroutput="5000" fuelconsumptionrate="0.1" vulnerabletoemp="false" msg="ItemMsgInteractSelect">
         <StatusEffect type="InWater" target="This" condition="-0.5" comparison="And">
@@ -838,9 +838,9 @@
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactorslow_small.png" sourcerect="384,0,384,344" depth="0.8" origin="0.5,0.45" maxcondition="80" fadein="true" />
       <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Reactor/reactorslow_small.png" sourcerect="0,352,384,344" depth="0.8" origin="0.5,0.45" maxcondition="0" />
       <aitarget sightrange="500" soundrange="2500" />
-      <SwappableItem price="65000" origin="264,353" swapidentifier="swapreactor">
+      <SwappableItem price="65000" origin="180,353" swapidentifier="swapreactor">
         <!--<ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />-->
-        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266" />
+        <SchematicSprite texture="%ModDir:3045796581%/Content/Items/Reactor/Schematics.png" sourcerect="895,526,360,323" />
       </SwappableItem>
       <Reactor canbeselected="true" firedelay="17.5" meltdowndelay="60" maxpoweroutput="5000" fuelconsumptionrate="0.05" vulnerabletoemp="false" msg="ItemMsgInteractSelect">
         <StatusEffect type="InWater" target="This" condition="-0.5" comparison="And">
