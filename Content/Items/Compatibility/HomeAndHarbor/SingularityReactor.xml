@@ -19,8 +19,8 @@
       </DecorativeSprite>
       <aitarget sightrange="500" soundrange="4000" />
       <SingularityReactor canbeselected="true" 
-                          EscapeContainmentDelay="10" SingularityEscapeMinInstability="75" SingularityStrengthDamageThreshold="75" 
-                          maxpoweroutput="10000" fuelconsumptionrate="0.2" 
+                          EscapeContainmentDelay="10" SingularityEscapeMinInstability="80" SingularityStrengthDamageThreshold="75" 
+                          maxpoweroutput="10000" fuelconsumptionrate="0.15" 
                           vulnerabletoemp="false" msg="ItemMsgInteractSelect"
                           SoundSelectionMode="All"
                           SingularityOffset="2,7">
