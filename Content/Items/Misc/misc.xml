@@ -10,6 +10,11 @@
       <Price baseprice="180">
         <Price storeidentifier="merchantengineering" maxavailable="1" />
       </Price>
+      <CatalogItem catalog="devicecatalog" category="reactorroom" cost="90" maxpermodule="10">
+        <!--<RequiredResearch identifier="powergrid" />-->
+        <ResourceCost identifier="fpgacircuit" amount="1"/>
+        <ResourceCost identifier="aluminium" amount="2"/>
+      </CatalogItem>
       <Deconstruct time="25">
         <Item identifier="aluminium" />
         <Item identifier="plastic" />
@@ -45,7 +50,7 @@
           <RequiredItem items="deconsol" type="Contained" />
         </StatusEffect>
       </Controller>
-      <Holdable canbepicked="true" selectkey="Select" pickkey="Action" slots="RightHand+LeftHand" holdpos="50,25" handle1="-10,-20" handle2="10,100" holdangle="-90" msg="ItemMsgDetachWrench" PickingTime="5.0" aimpos="65,-10" attachable="true" aimable="true">
+      <Holdable AttachesToFloor="true" AllowInGameSpriteDepthEditing="true" canbepicked="true" selectkey="Select" pickkey="Action" slots="RightHand+LeftHand" holdpos="50,25" handle1="-10,-20" handle2="10,100" holdangle="-90" msg="ItemMsgDetachWrench" PickingTime="5.0" aimpos="65,-10" attachable="true" aimable="true">
         <RequiredItem items="wrench" type="Equipped" />
         <StatusEffect target="This" type="OnContained">
           <Conditional attached="false" targetitemcomponentname="Holdable" />
