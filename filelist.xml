@@ -31,4 +31,5 @@
   <Text file="%ModDir%/Content/Texts/Russian.xml" />
   <Text file="%ModDir%/Content/Texts/SimplifiedChinese.xml" />
   <Text file="%ModDir%/Content/Texts/TraditionalChinese.xml" />
+  <Text file="%ModDir%/Content/Texts/BrazilianPortuguese.xml" />
 </contentpackage>

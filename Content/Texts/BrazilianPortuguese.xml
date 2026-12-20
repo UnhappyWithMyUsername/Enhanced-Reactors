@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Brazilian Portuguese" nowhitespace="false" translatedname="Português (Brasil)">
+  <!-- Display Names -->
+  <displayname.uraniumbased>[itemname] (Urânio)</displayname.uraniumbased>
+  <displayname.thoriumbased>[itemname] (Tório)</displayname.thoriumbased>
+  <displayname.fulguriumbased>[itemname] (Fulgurium)</displayname.fulguriumbased>
+  <displayname.volatilefulguriumbased>[itemname] (Fulgurium Volátil)</displayname.volatilefulguriumbased>
+  <!-- Items -->
+  <entityname.deconshower>Chuveiro de Descontaminação</entityname.deconshower>
+  <entitydescription.deconshower>Descontamina o usuário e desliga automaticamente quando a descontaminação é concluída. Requer Deconsol para realizar a descontaminação.</entitydescription.deconshower>
+  <entityname.hazmatsuit1>Traje Hazmat</entityname.hazmatsuit1>
+  <entitydescription.hazmatsuit1>- Equipamento obrigatório para manusear barras de combustível.\n- Requer um tanque de oxigênio.\n- Não oferece proteção contra pressão.</entitydescription.hazmatsuit1>
+  <entityname.hazmatsuit2>Traje Hazmat (Resistente à Pressão)</entityname.hazmatsuit2>
+  <entitydescription.hazmatsuit2>Uma versão modificada do traje anticontaminação.\nFoi adaptado para suportar a pressão da água em profundidades de até 6.600 m, mas oferece menor proteção contra radiação.</entitydescription.hazmatsuit2>
+  <entityname.fuelrodtongs>Pinça para Vareta Combustível</entityname.fuelrodtongs>
+  <entitydescription.fuelrodtongs>Necessária para movimentar Varetas Combustíveis ativas sem queimar as mãos. Pode ser guardada em um cinto de ferramentas.</entitydescription.fuelrodtongs>
+  <entityname.geigercounter>Contador Geiger</entityname.geigercounter>
+  <entitydescription.geigercounter>Permite detectar radiação. Também pode ser usado em personagens.</entitydescription.geigercounter>
+  <entityname.fuelrodcrate>Caixote para Varetas Combustível</entityname.fuelrodcrate>
+  <entitydescription.fuelrodcrate>Armazena com segurança até 8 barras de combustível e impede que irradiem o ambiente ao redor.</entitydescription.fuelrodcrate>
+  <entityname.fuelrodcrateshelf>Prateleira para Caixotes de Vareta Combustível</entityname.fuelrodcrateshelf>
+  <entitydescription.fuelrodcrateshelf>Pode armazenar até 2 caixotes de Vareta Combustível.</entitydescription.fuelrodcrateshelf>
+  <entityname.potassiumiodidetablets>Comprimidos de Iodeto de Potássio</entityname.potassiumiodidetablets>
+  <entitydescription.potassiumiodidetablets>Oferecem proteção leve contra radiação, úteis como precaução diante de um risco iminente de baixa exposição. Reduzem níveis baixos de contaminação.</entitydescription.potassiumiodidetablets>
+  <entityname.activatedcarbontablets>Comprimidos de Carvão Ativado</entityname.activatedcarbontablets>
+  <entitydescription.activatedcarbontablets>Usados para tratar casos leves de envenenamento e exposição à radiação. Não têm efeito contra contaminação. O uso excessivo pode ser prejudicial.</entitydescription.activatedcarbontablets>
+  <entityname.radioactivematcrate>Caixote para Materiais Radioativos</entityname.radioactivematcrate>
+  <entitydescription.radioactivematcrate>Pode armazenar com segurança até 9 pilhas de minérios ou minerais radioativos.</entitydescription.radioactivematcrate>
+  <entityname.radioactivematcontainer>Contêiner para Materiais Radioativos</entityname.radioactivematcontainer>
+  <entitydescription.radioactivematcontainer>Pode armazenar com segurança até 6 pilhas de minerais radioativos.</entitydescription.radioactivematcontainer>
+  <entityname.nuclearcartridge>Cartucho Nuclear</entityname.nuclearcartridge>
+  <entitydescription.nuclearcartridge>Usado como munição para armas nucleares e como combustível para exotrajes.</entitydescription.nuclearcartridge>
+  <entityname.deconsoltank>Deconsol</entityname.deconsoltank>
+  <entitydescription.deconsoltank>Solução descontaminante. Deve ser pulverizada sobre uma pessoa contaminada com o auxílio de um borrifador.</entitydescription.deconsoltank>
+  <entityname.emptyfuelrod>Vareta Combustível Esgotada</entityname.emptyfuelrod>
+  <entitydescription.emptyfuelrod>Uma Vareta Combustível vazia. Ainda emite uma quantidade considerável de calor e radiação.</entitydescription.emptyfuelrod>
+  <!-- Afflictions -->
+  <afflictionname.radiationresistance>Resistência à Radiação</afflictionname.radiationresistance>
+  <afflictiondescription.radiationresistance>Você está mais resistente à radiação, mas não é imune a ela!</afflictiondescription.radiationresistance>
+  <afflictiondescription.radiationresistance.others>O paciente desenvolveu uma resistência considerável à radiação.</afflictiondescription.radiationresistance.others>
+  <afflictionname.contaminated>Contaminado Radioativamente</afflictionname.contaminated>
+  <afflictiondescription.contaminated>O paciente está irradiando lentamente a área ao redor. É melhor tratá-lo o quanto antes.</afflictiondescription.contaminated>
+  <afflictiondescription.contaminated.high>O paciente está gravemente contaminado e representa um enorme risco à saúde de outras pessoas. Recomenda-se cautela durante o tratamento!</afflictiondescription.contaminated.high>
+  <afflictioncauseofdeath.contaminated>Morreu de doença causada pela radiação.</afflictioncauseofdeath.contaminated>
+  <afflictioncauseofdeathself.contaminated>Você morreu de doença causada pela radiação.</afflictioncauseofdeathself.contaminated>
+  <afflictionname.overheating>Risco de Insolação</afflictionname.overheating>
+  <afflictiondescription.overheating.self>Você está suando. O ar ao redor está quente demais. É melhor não ficar aqui por muito tempo!</afflictiondescription.overheating.self>
+  <afflictiondescription.overheating>O paciente está suando muito! Provavelmente deveria sair da área e se refrescar um pouco.</afflictiondescription.overheating>
+  <afflictioncauseofdeath.overheating>Morreu queimado.</afflictioncauseofdeath.overheating>
+  <afflictioncauseofdeathself.overheating>Você morreu queimado.</afflictioncauseofdeathself.overheating>
+</infotexts>
