@@ -11,5 +11,5 @@
 [/List]
 
 ------------------------------Changelog:------------------------------
-Hotfix
-- Fixed Volatile Fulgurium Fuel Rods crafting recipe.
+Another Hotfix
+- Fixed the mod breaking the Device Catalog.
