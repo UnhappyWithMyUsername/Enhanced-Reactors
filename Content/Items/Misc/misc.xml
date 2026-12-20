@@ -12,8 +12,8 @@
       </Price>
       <CatalogItem catalog="devicecatalog" category="reactorroom" cost="90" maxpermodule="10">
         <!--<RequiredResearch identifier="powergrid" />-->
-        <ResourceCost identifier="fpgacircuit" amount="1"/>
-        <ResourceCost identifier="aluminium" amount="2"/>
+        <ResourceCost item="fpgacircuit" amount="1"/>
+        <ResourceCost item="aluminium" amount="2"/>
       </CatalogItem>
       <Deconstruct time="25">
         <Item identifier="aluminium" />
