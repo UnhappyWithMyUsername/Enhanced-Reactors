@@ -12,4 +12,4 @@
 
 ------------------------------Changelog:------------------------------
 Hotfix
-- Fixed Volatile Fulgurium Fuel Rods not craftable.
+- Fixed Volatile Fulgurium Fuel Rods crafting recipe.
