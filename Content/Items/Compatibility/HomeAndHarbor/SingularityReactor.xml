@@ -3,18 +3,21 @@
   <Override>
     <Item name="" identifier="singularityreactor" tags="reactor,containradiation" allowedlinks="singularityreactorstabilizer" type="Reactor" spritecolor="255,255,255,255" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2">
       <trigger />
-      <Sprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" sourcerect="0,0,528,336" origin="0.5,0.5" depth="0.8" />
+      <!-- TODO: Once singularity supports dynamic sprite depth, remove this Upgrade component to allow Singularity Reactors to be placed at different depths -->
+      <!-- currently the singularity only supports rendering at a specific depth and if the reactor is not placed at the perfect depth, the singularity will render either in front or behind the reactor instead of inside so we force the reactor placement to the supported sprite depth -->
+      <Upgrade gameversion="2.0.0.0" SpriteDepth="0.84" />
+      <Sprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" sourcerect="0,0,528,336" origin="0.5,0.5" depth="0.8" />
       <UpgradePreviewSprite scale="3.0" texture="Content/UI/WeaponUI.png" sourcerect="0,960,64,64" origin="0.5,0.5" />
-      <DecorativeSprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" sourcerect="0,352,528,336" depth="0.78">
+      <DecorativeSprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" sourcerect="0,352,528,336" depth="0.802">
         <IsActiveConditional Condition="gt 0" />
-      </DecorativeSprite>      
-      <BrokenSprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" sourcerect="720,0,528,336" depth="0.795" origin="0.5,0.5" maxcondition="40" />
-      <BrokenSprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" sourcerect="1264,0,528,336" depth="0.79" origin="0.5,0.5" maxcondition="0" />
-      <DecorativeSprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" sourcerect="544,352,528,336" depth="0.779">
+      </DecorativeSprite>
+      <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" sourcerect="720,0,528,336" depth="0.795" origin="0.5,0.5" maxcondition="40" />
+      <BrokenSprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" sourcerect="1264,0,528,336" depth="0.79" origin="0.5,0.5" maxcondition="0" />
+      <DecorativeSprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" sourcerect="544,352,528,336" depth="0.804">
         <IsActiveConditional targetitemcomponent="SingularityReactor" InCriticalCondition="eq true" />
         <IsActiveConditional Condition="gt 0" />
       </DecorativeSprite>
-      <DecorativeSprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" sourcerect="0,688,528,336" depth="0.778">
+      <DecorativeSprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" sourcerect="0,688,528,336" depth="0.803">
         <IsActiveConditional Condition="lte 0" />
       </DecorativeSprite>
       <aitarget sightrange="500" soundrange="4000" />
@@ -82,22 +85,22 @@
         <!-- light that communicates the feeding rate (child component of the SingularityComponent, automatically controlled by it) -->
         <LightComponent range="10.0" lightcolor="255,255,255,255" powerconsumption="0" pulsefrequency="10" pulseamount="0.3" IsOn="false" castshadows="false" alphablend="true" allowingameediting="false">
           <IsActive targetitemcomponent="SingularityReactor" FeedingRate="gt 2" />
-          <sprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" depth="0.025" sourcerect="544,688,528,336" origin="0.5,0.5" alpha="1.0" /> 
+          <sprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" depth="0.025" sourcerect="544,688,528,336" origin="0.5,0.5" alpha="1.0" /> 
         </LightComponent>
         <!-- light that communicates the containment rate (child component of the SingularityComponent, automatically controlled by it) -->
         <LightComponent range="50.0" lightcolor="255,255,255,80" powerconsumption="0" IsOn="false" pulsefrequency="1.0" pulseamount="0.2" castshadows="false" alphablend="true" allowingameediting="false">
           <IsActive targetitemcomponent="SingularityReactor" FeedingRate="gt 2" />
-          <sprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" depth="0.025" sourcerect="1104,352,528,336" origin="0.5,0.5" alpha="1.0" />
+          <sprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" depth="0.025" sourcerect="1104,352,528,336" origin="0.5,0.5" alpha="1.0" />
         </LightComponent>
       </SingularityReactor>
       <!-- general light that communicates the reactor is on -->
       <LightComponent range="10.0" lightcolor="255,255,255,0" powerconsumption="0" IsOn="false" castshadows="false" alphablend="true" allowingameediting="false">
         <IsActive targetitemcomponent="SingularityReactor" SingularityStrength="gt 0" />
-        <sprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" depth="0.025" sourcerect="1104,688,528,336" origin="0.5,0.5" alpha="1.0" />
+        <sprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" depth="0.025" sourcerect="1104,688,528,336" origin="0.5,0.5" alpha="1.0" />
       </LightComponent>
       <LightComponent range="10.0" lightcolor="255,255,255,0" powerconsumption="0" IsOn="false" castshadows="false" alphablend="true" allowingameediting="false" blinkfrequency="1">
         <IsActive targetitemcomponent="SingularityReactor" InCriticalCondition="eq true" />
-        <sprite texture="%ModDir:home_and_harbor%/Content/Items/SingularityReactor.png" depth="0.025" sourcerect="1104,352,528,336" origin="0.5,0.5" alpha="1.0" />
+        <sprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/SingularityReactor.png" depth="0.025" sourcerect="1104,352,528,336" origin="0.5,0.5" alpha="1.0" />
         <StatusEffect type="OnActive" target="This">
           <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="1" scalemax="2.5" anglemax="360" velocitymin="-50" velocitymax="50" mincondition="15.0" maxcondition="40.0" />
           <ParticleEmitter particle="DarkSmoke" particlespersecond="20" scalemin="2.5" scalemax="3.5" anglemin="50" anglemax="130" velocitymin="10" velocitymax="50" mincondition="0.0" maxcondition="60.0" />
@@ -176,6 +179,148 @@
           <ParticleEmitter particle="ElectricShock" DistanceMin="10" DistanceMax="25" ParticleAmount="5" ScaleMin="0.1" ScaleMax="0.12" />
         </StatusEffect>
       </Repairable>
+    </Item>
+    <Item name="" identifier="singularity" tags="" category="" Scale="0.125" SpriteColor="255,255,255,255" description="" NonInteractable="true" hideinmenus="true">
+      <Sprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/Singularity.png" sourcerect="512,0,10,10" depth="0.84" />
+      <DecorativeSprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/Singularity.png" depth="0.84" scale="1.0" offset="0,0" sourcerect="512,0,512,512" origin="0.5,0.5" rotationspeed="-600">
+        <IsActiveConditional HasTag="active" />
+      </DecorativeSprite>
+      <!-- <Sprite texture="%ModDir:3045796581%/Content/Items/Compatibility/HomeAndHarbor/Singularity.png" sourcerect="512,0,512,512" depth="0.0" /> -->
+      <Body radius="300" density="1" bodytype="Kinematic" ignorecollision="true" />
+      <SingularityComponent 
+          MinWanderSpeed="1" MaxWanderSpeed="200" 
+          WallAvoidanceDistance="30" MinScale="0.025" MaxScale="0.28" SpriteDepthWhenEscaped="0" SpriteDepthWhenContained="0.84"
+          ParticlePrefab="Singularity">
+        <!-- on spawn, create particles to simulate the reactor creating the singularity -->
+        <StatusEffect type="OnActive" target="This" comparison="And" StatusEffectTags="spawneffects" duration="1" forceplaysounds="true" stackable="false" oneshot="true">
+          <sound file="%ModDir:home_and_harbor%/Content/Items/Weapons/Sounds/WEAPON_arcCannonChargeUp.ogg" loop="true" range="500" volume="1.0" frequencymultiplier="1.5" />
+          <ParticleEmitter particle="tracerfirearm" colormultiplier="255,255,255,150" copyentityangle="false" particleamount="10" distancemin="14" distancemax="14" anglemin="0" anglemax="0" scalemin="0.3" scalemax="0.5" velocitymin="-10" velocitymax="-500" />
+          <ParticleEmitter particle="tracerfirearm" colormultiplier="255,255,255,150" copyentityangle="false" particleamount="10" distancemin="14" distancemax="14" anglemin="180" anglemax="180" scalemin="0.3" scalemax="0.5" velocitymin="-10" velocitymax="-500" />
+          <ParticleEmitter particle="cyborgammotracer" colormultiplier="255,255,255,150" copyentityangle="false" particleamount="1" distancemin="12" distancemax="12" anglemin="0" anglemax="0" scalemin="0.2" scalemax="0.4" velocitymin="-1" velocitymax="-250" LifeTimeMultiplier="0.5" />
+          <ParticleEmitter particle="cyborgammotracer" colormultiplier="255,255,255,150" copyentityangle="false" particleamount="1" distancemin="12" distancemax="12" anglemin="180" anglemax="180" scalemin="0.2" scalemax="0.4" velocitymin="-1" velocitymax="-250" LifeTimeMultiplier="0.5" />
+        </StatusEffect>
+        <!-- on spawn, create an explosion effect with sparks and a flash within 5m -->
+        <StatusEffect type="OnSpawn" target="This" setvalue="true" delay="1" disabledeltatime="true">
+          <ParticleEmitter particle="cyborgammotracer" colormultiplier="255,255,255,150" copyentityangle="false" particleamount="10" distancemin="0" distancemax="0" anglemin="0" anglemax="0" scalemin="1.0" scalemax="1.0" velocitymin="0" velocitymax="0" LifeTimeMultiplier="0.5" />
+          <Explosion range="500.0" empstrength="0" structuredamage="0" itemdamage="0" severlimbsprobability="0" ballastfloradamage="0" camerashake="0" camerashakerange="0" explosiondamage="0" force="0" flames="false" smoke="false" shockwave="false" sparks="true" flash="true" underwaterbubble="false" />
+          <!--<sound file="%ModDir:home_and_harbor%/Content/Items/Weapons/Sounds/WEAPON_unused_0.ogg" loop="false" range="500" volume="1.0" frequencymultiplier="1.25" />-->
+          <sound file="%ModDir:home_and_harbor%/Content/Items/Weapons/Sounds/WEAPON_chaosBazookaShot.ogg" loop="false" range="500" volume="1.0" frequencymultiplier="0.8" />
+        </StatusEffect>
+        <!-- on spawn, tag the singularity as "active" after 1 second to turn on its DecorativeSprite -->
+        <StatusEffect type="OnSpawn" target="This" SetTags="active" setvalue="true" delay="1" disabledeltatime="true" />
+        <StatusEffect type="OnActive" target="This" stackable="false" interval="1" comparison="And">
+          <Conditional strength="gt 10" targetitemcomponent="SingularityComponent" />
+          <Conditional iscontained="false" targetitemcomponent="SingularityComponent" />
+          <Explosion range="50.0" structuredamage="10" force="-5" camerashake="10.0" camerashakerange="150" itemdamage="20" showeffects="false">
+            <Affliction identifier="internaldamage" strength="2.5" />
+            <Affliction identifier="internaldamage" strength="5" MultiplyByMaxVitality="true" />
+            <Affliction identifier="stun" strength="0.5" />
+          </Explosion>
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" stackable="false" interval="1" comparison="And">
+          <Conditional strength="gt 40" targetitemcomponent="SingularityComponent" />
+          <Conditional iscontained="false" targetitemcomponent="SingularityComponent" />
+          <Explosion range="250.0" structuredamage="25" force="-5" camerashake="25.0" camerashakerange="300" itemdamage="40" severlimbsprobability="1.0" showeffects="false">
+            <Affliction identifier="internaldamage" strength="5" />
+            <Affliction identifier="internaldamage" strength="10" MultiplyByMaxVitality="true" />
+            <Affliction identifier="stun" strength="1.0" />
+          </Explosion>
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" stackable="false" interval="1" comparison="And">
+          <Conditional strength="gt 60" targetitemcomponent="SingularityComponent" />
+          <Conditional iscontained="false" targetitemcomponent="SingularityComponent" />        
+          <Explosion range="500.0" structuredamage="50" force="-5" camerashake="50.0" camerashakerange="600" itemdamage="60" severlimbsprobability="1.0" showeffects="false">
+            <Affliction identifier="internaldamage" strength="30" />
+            <Affliction identifier="internaldamage" strength="20" MultiplyByMaxVitality="true" /><!-- Max health scaling makes it a threat not just to humans, but also other creatures -->
+            <Affliction identifier="stun" strength="2.0" />
+          </Explosion>
+        </StatusEffect>
+        <!-- strength diminishes by 1 per second -->
+        <StatusEffect type="OnActive" target="This" stackable="false" strength="-1.2" />
+        <!-- disappears with a small explosion at strength 0-->
+        <StatusEffect type="OnActive" target="This" stackable="false" interval="1" StatusEffectTags="spawneffects" duration="0.1">
+          <Conditional strength="lte 0" targetitemcomponent="SingularityComponent"/>
+          <ParticleEmitter particle="cyborgammotracer" colormultiplier="255,255,255,150" copyentityangle="false" particleamount="10" distancemin="0" distancemax="0" anglemin="0" anglemax="0" scalemin="1.0" scalemax="1.0" velocitymin="0" velocitymax="0" LifeTimeMultiplier="0.5" />
+          <sound file="%ModDir:home_and_harbor%/Content/Items/Sounds/MACHINERY_singularityReactorBlackHoleEvaporated.ogg" range="50000" />
+          <Explosion range="50.0" structuredamage="50" camerashake="5.0" camerashakerange="600" flashrange="2000" />
+        </StatusEffect>
+        <!-- delay the removal to hide it behind the explosion effect -->
+        <StatusEffect type="OnActive" target="This" stackable="false" interval="1" delay="0.2">
+          <Conditional strength="lte 0" targetitemcomponent="SingularityComponent"/>
+          <RemoveItem />
+        </StatusEffect>
+        <!-- OnFailure effect triggers when the singularity escapes containment -->
+        <StatusEffect type="OnFailure" target="This" stackable="false" SoundSelectionMode="All">
+          <!-- explosion not intended to do a huge amount of damage, mainly just for visuals and knocking the character further from the reactor -->
+          <Explosion range="500.0" ballastfloradamage="100" structuredamage="5" itemdamage="5" force="25" severlimbsprobability="0.5" debris="true" decal="explosion" decalsize="0.5" penetration="0.5">
+            <Affliction identifier="explosiondamage" strength="10" dividebylimbcount="true"/>
+            <Affliction identifier="bleeding" strength="4" probability="0.05" dividebylimbcount="false"/>
+            <Affliction identifier="stun" strength="5" />
+          </Explosion>
+          <ParticleEmitter particle="singularityshockwave" particleamount="5" anglemin="0" anglemax="0" />
+          <sound file="Content/Items/Weapons/ExplosionLarge1.ogg" range="2000" />
+          <sound file="Content/Items/Weapons/ExplosionDebris1.ogg" range="2000" />
+        </StatusEffect>
+      </SingularityComponent>
+      
+      <PositionalDistortionComponent distortamount="-0.56" radius="270" />   
+      
+      <LightComponent range="2048.0" lightcolor="255,200,15,255" IsOn="true" castshadows="true" allowingameediting="false" flicker="1.0" flickerspeed="5">
+        <IsActiveConditional iscontained="false" targetitemcomponent="SingularityComponent" />
+        <sound file="%ModDir:home_and_harbor%/Content/Items/Sounds/MACHINERY_singularityReactorBlackHoleEscapedLoop.ogg" type="OnActive" range="3000.0" volume="1" 
+              volumeproperty="NormalizedStrength" volumemultiplier="5" TargetItemComponent="SingularityComponent" loop="true" />
+        <LightTexture texture="Content/Lights/pointlight_rays.png" origin="0.5, 0.5" size="1.0,1.0" />      
+      </LightComponent>
+      <LightComponent range="75.0" lightcolor="255,125,15,255" IsOn="true" castshadows="false" allowingameediting="false" flicker="0.2" flickerspeed="5" comparison="And">
+        <IsActiveConditional iscontained="true" targetitemcomponent="SingularityComponent" />
+        <IsActiveConditional HasStatusTag="neq spawneffects" targetitemcomponent="SingularityComponent" />
+      </LightComponent>
+      <LightComponent range="500.0" lightcolor="200,120,255,255" IsOn="true" castshadows="true" allowingameediting="false" flicker="1.0" flickerspeed="5">
+        <IsActiveConditional HasStatusTag="spawneffects" targetitemcomponent="SingularityComponent" />
+        <LightTexture texture="Content/Lights/pointlight_rays.png" origin="0.5, 0.5" size="1.0,1.0" />      
+      </LightComponent>
+      
+      <TriggerComponent triggeredby="Character, Item" force="45" radius="600">
+        <IsActiveConditional iscontained="false" targetitemcomponent="SingularityComponent" />
+        <Attack onlyhumans="true" severlimbsprobability="0.2">
+          <Affliction identifier="radiationsickness" strength="1" />
+        </Attack>
+      </TriggerComponent>
+
+      <!--Heavily damage entities close to the center-->
+      <TriggerComponent triggeredby="Character, Item" force="150" radius="200">
+        <IsActiveConditional iscontained="false" targetitemcomponent="SingularityComponent" />
+        <sound file="Content/Items/Weapons/GRAVITYSHELLS_damageLoop.ogg" type="OnActive" range="1000.0" volumeproperty="NormalizedStrength" TargetItemComponent="SingularityComponent" loop="true" />
+        <Attack onlyhumans="true" severlimbsprobability="0.2">
+          <Affliction identifier="internaldamage" strength="30" />
+          <Affliction identifier="stun" strength="1" />
+        </Attack>
+        <StatusEffect targetidentifiers="human" target="UseTarget" interval="2">
+          <SeverLimb allowbeheading="false" count="1"/>
+        </StatusEffect> 
+        <!-- delete dead characters caught by the singularity -->
+        <StatusEffect targetidentifiers="human" target="UseTarget">
+          <Conditional IsDead="true" />
+          <RemoveCharacter />
+        </StatusEffect>
+        <!-- shrink loose items caught by the singularity -->
+        <StatusEffect target="UseTarget" comparison="And" stackable="false" scale="-5">
+          <Conditional isContained="false" />
+          <Conditional isAttached="false" />
+        </StatusEffect>
+        <!-- delete loose items caught by the singularity after 1 second -->
+        <StatusEffect target="UseTarget" comparison="And" delay="1" stackable="false">
+          <Conditional isContained="false" />
+          <Conditional isAttached="false" />
+          <RemoveItem />
+        </StatusEffect>
+      </TriggerComponent>
+      
+      <!-- heavier and longer-distance pull when the singularity is large enough -->
+      <TriggerComponent triggeredby="Character, Item" force="75" radius="1200" distancebasedforce="true">
+        <IsActiveConditional strength="gt 25" targetitemcomponent="SingularityComponent" />      
+        <IsActiveConditional iscontained="false" targetitemcomponent="SingularityComponent" />      
+      </TriggerComponent>
     </Item>
   </Override>
 </Items>
