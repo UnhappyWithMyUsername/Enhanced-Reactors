@@ -11,10 +11,5 @@
 [/List]
 
 ------------------------------Changelog:------------------------------
-Small Visuals Update
-- Added Brazilian Portuguese translation. (Translated by @pomboespadachim)
-- Changed Singularity to sever limbs and swallow dropped items (contained/attached items are safe).
-- Reworked Singularity and Singularity Reactor visuals and added additional sounds.
-- Fixed nuclear cartridges not being craftable.
-
-Singularity and Singularity Reactor mechanics such as radioactivity, malfunctions and leakage will follow soon.
+Hotfix
+- Fixed Volatile Fulgurium Fuel Rods not craftable.
