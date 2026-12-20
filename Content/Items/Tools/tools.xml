@@ -253,8 +253,8 @@
         <Containable items="reactorfuel,emptyfuelrod"/>
       </ItemContainer>
     </Item>
-    <!-- vanilla fuelrod replaces itself with modded variant or nuclear cartridge, depending on where it is located for compatibility with preplaced items -->
-    <Item hideinmenus="true" name="" identifier="uraniumfuelrod_er" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <!-- previous modded identifier that now turns itself back into vanilla identifier | Just left here for savegame backwards compatibility -->
+    <Item hideinmenus="true" name="" identifier="uraniumfuelrod_er" Category="Fuel" Tags="fuelroditem,smallitem,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="576,64,64,64" origin="0.5,0.5" />
       <Sprite texture="Content/Items/Tools/tools.png" depth="0.55" sourcerect="410,1,19,68" />
       <Body radius="6" height="55" density="13" />
@@ -284,8 +284,8 @@
       <Holdable handle1="0,0" slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10" />
       <AiTarget sightrange="4000"/>
     </Item>
-    <!-- vanilla fuelrod replaces itself with modded variant or nuclear cartridge, depending on where it is located for compatibility with preplaced items -->
-    <Item hideinmenus="true" name="" identifier="thoriumfuelrod_er" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <!-- previous modded identifier that now turns itself back into vanilla identifier | Just left here for savegame backwards compatibility -->
+    <Item hideinmenus="true" name="" identifier="thoriumfuelrod_er" Category="Fuel" Tags="fuelroditem,smallitem,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="384,64,64,64" origin="0.5,0.5" />
       <Sprite texture="Content/Items/Tools/tools.png" depth="0.55" sourcerect="452,1,19,68" />
       <Body radius="6" height="55" density="13" />
@@ -313,8 +313,8 @@
       <Holdable handle1="0,0" slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10" />
       <AiTarget sightrange="4000"/>
     </Item>
-    <!-- vanilla fuelrod replaces itself with modded variant or nuclear cartridge, depending on where it is located for compatibility with preplaced items -->
-    <Item hideinmenus="true" name="" identifier="fulguriumfuelrod_er" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <!-- previous modded identifier that now turns itself back into vanilla identifier | Just left here for savegame backwards compatibility -->
+    <Item hideinmenus="true" name="" identifier="fulguriumfuelrod_er" Category="Fuel" Tags="fuelroditem,smallitem,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,0,0,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="640,64,64,64" origin="0.5,0.5" />
       <Sprite texture="Content/Items/Tools/tools.png" depth="0.55" sourcerect="431,1,19,68" />
       <Body radius="6" height="55" density="13" />
@@ -342,8 +342,8 @@
       <Holdable handle1="0,0" slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" canBeCombined="false" throwforce="3.5" aimpos="35,-10" />
       <AiTarget sightrange="4000"/>
     </Item>
-    <!-- vanilla fuelrod replaces itself with modded variant or nuclear cartridge, depending on where it is located for compatibility with preplaced items -->
-    <Item hideinmenus="true" name="" identifier="fulguriumfuelrodvolatile_er" Category="Fuel" Tags="fuelroditem,smallitem,reactorfuel,nuclearcartridge,divingsuitfuel,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,255,255,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
+    <!-- previous modded identifier that now turns itself back into vanilla identifier | Just left here for savegame backwards compatibility -->
+    <Item hideinmenus="true" name="" identifier="fulguriumfuelrodvolatile_er" Category="Fuel" Tags="fuelroditem,smallitem,mountableweapon" spritecolor="255,0,0,255" inventoryiconcolor="255,255,255,255" maxstacksize="1" cargocontaineridentifier="fuelrodcrate" scale="0.5" impactsoundtag="impact_fuelrod" requireaimtouse="true">
       <InventoryIcon texture="Content/Items/JobGear/TalentGear.png" sourcerect="67,176,62,61" origin="0.5,0.5" />
       <Sprite texture="Content/Items/JobGear/TalentGear.png" depth="0.55" sourcerect="190,60,20,71" origin="0.5,0.5" />
       <Body radius="6" height="55" density="13" />
